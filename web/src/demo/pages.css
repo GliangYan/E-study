@@ -1,0 +1,139 @@
+.demo-source,
+.demo-label {
+  color: var(--ink);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.demo-label {
+  margin-left: auto;
+  color: var(--solar-light);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.demo-source {
+  margin-left: 14px;
+}
+.demo-source:hover,
+#demo-today a:hover {
+  color: var(--solar-light);
+}
+.demo-summary {
+  position: absolute;
+  right: var(--space-inset);
+  top: 17%;
+  text-align: right;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.demo-summary h2 {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--solar-light);
+  margin: 0 0 10px;
+}
+.demo-summary p {
+  margin: 0;
+}
+.demo-summary a {
+  margin-top: 12px;
+}
+#demo-today {
+  width: min(1040px, 90%);
+  margin: auto;
+  padding: 64px 0 96px;
+  color: var(--ink);
+}
+#demo-today h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+#demo-today p {
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin: 0 0 32px;
+}
+.demo-list a {
+  border-top: 1px solid var(--ink-hairline);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 46px 180px auto 30px;
+  padding: 26px 0;
+  gap: 16px;
+  color: inherit;
+  font-size: 16px;
+}
+.demo-list strong {
+  font-size: 21px;
+  font-weight: 500;
+}
+.demo-list a > span:first-child {
+  color: var(--solar);
+  font-variant-numeric: tabular-nums;
+}
+.demo-list a > span:nth-child(3) {
+  color: var(--ink-soft);
+}
+#demo-today footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 36px;
+}
+#demo-today footer a {
+  color: var(--solar-light);
+}
+#demo-today button {
+  background: none;
+  border: 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.demo-script {
+  line-height: 1.9;
+  color: var(--ink);
+  margin: 0;
+}
+.demo-script small {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.demo-shell .practice-suggestions button[aria-pressed='true'] {
+  border-color: var(--solar);
+  color: var(--solar-light);
+}
+.demo-temporary {
+  display: none;
+}
+[data-temporary] .demo-temporary {
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background: var(--space);
+  color: var(--solar);
+  padding: 8px;
+  z-index: 100;
+}
+@media (max-width: 900px) {
+  .learning-shell .demo-label,
+  .demo-source span:last-child {
+    display: none;
+  }
+  .demo-shell .demo-source {
+    margin-left: auto;
+    font-size: 20px;
+  }
+  .space-shell .demo-source {
+    margin-left: 6px;
+  }
+  .demo-summary {
+    display: none;
+  }
+  .demo-list a {
+    grid-template-columns: 28px 1fr 22px;
+    gap: 8px;
+  }
+  .demo-list a > span:nth-child(3) {
+    grid-area: 2/2/3/4;
+    font-size: 15px;
+  }
+}

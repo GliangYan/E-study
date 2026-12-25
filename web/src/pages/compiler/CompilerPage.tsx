@@ -34,6 +34,7 @@ import { FlowControls, WorkflowInspector } from './Workflow';
 import { Analysis, Resize, Tests } from './Panels';
 import './compiler.css';
 
+const pages = import.meta.env.MODE === 'pages';
 const Diff = lazy(() => import('./Diff'));
 const Editor = lazy(() => import('./Editor'));
 function options(map: Record<string, string>) {
@@ -114,14 +115,14 @@ function Workspace({ memory }: { memory: string }) {
   );
   useEffect(() => {
     let ok = true;
-    const active = new URLSearchParams(location.search).get('session');
+    const active = pages ? null : new URLSearchParams(location.search).get('session');
     void send({ action: 'open', session: active })
       .then((data) => {
         if (!ok) return undefined;
         restore(data);
         try {
           const saved: unknown = JSON.parse(localStorage.getItem(memory) ?? 'null');
-          if (validSettings(saved)) setConfig(saved);
+          if (!pages && validSettings(saved)) setConfig(saved);
         } catch {
           /* A stale preference must not prevent resume. */
         }
@@ -156,12 +157,12 @@ function Workspace({ memory }: { memory: string }) {
     const watchId =
       command.action === 'start' || command.action === 'branch' ? command.request_id : session;
     const timer = window.setTimeout(() => {
-      if (watchId && command.action !== 'open')
+      if (!pages && watchId && command.action !== 'open')
         void watch(watchId, stream.signal, setEvents).catch(() => undefined);
     }, 220);
     try {
       const data = await send(command, flow);
-      if (data.session && data.session !== session)
+      if (!pages && data.session && data.session !== session)
         window.history.replaceState(window.history.state, '', '/compiler?session=' + data.session);
 
       if (
@@ -218,44 +219,50 @@ function Workspace({ memory }: { memory: string }) {
           英语编译器 <small lang="en">English Compiler</small>
         </h1>
         <fieldset disabled={!!busy}>
-          <select
-            aria-label="词汇等级"
-            value={config.level}
-            onChange={(e) => {
-              if (isKey(levels, e.target.value)) configure({ level: e.target.value });
-            }}
-          >
-            {options(levels)}
-          </select>
-          <select
-            aria-label="任务难度"
-            value={config.difficulty}
-            onChange={(e) => {
-              if (isKey(difficulties, e.target.value)) configure({ difficulty: e.target.value });
-            }}
-          >
-            {options(difficulties)}
-          </select>
-          <select
-            aria-label="练习来源"
-            value={config.source}
-            onChange={(e) => {
-              if (isKey(sources, e.target.value)) configure({ source: e.target.value });
-            }}
-          >
-            {options(sources)}
-          </select>
-          {config.mode === 'refactor' && (
-            <input
-              aria-label="指定目标词"
-              maxLength={64}
-              placeholder="目标词（选填）"
-              value={config.target}
-              onChange={(e) => {
-                configure({ target: e.target.value.trim() });
-                if (e.target.value) setStyle('使用目标词');
-              }}
-            />
+          {!pages && (
+            <>
+              {' '}
+              <select
+                aria-label="词汇等级"
+                value={config.level}
+                onChange={(e) => {
+                  if (isKey(levels, e.target.value)) configure({ level: e.target.value });
+                }}
+              >
+                {options(levels)}
+              </select>
+              <select
+                aria-label="任务难度"
+                value={config.difficulty}
+                onChange={(e) => {
+                  if (isKey(difficulties, e.target.value))
+                    configure({ difficulty: e.target.value });
+                }}
+              >
+                {options(difficulties)}
+              </select>
+              <select
+                aria-label="练习来源"
+                value={config.source}
+                onChange={(e) => {
+                  if (isKey(sources, e.target.value)) configure({ source: e.target.value });
+                }}
+              >
+                {options(sources)}
+              </select>
+              {config.mode === 'refactor' && (
+                <input
+                  aria-label="指定目标词"
+                  maxLength={64}
+                  placeholder="目标词（选填）"
+                  value={config.target}
+                  onChange={(e) => {
+                    configure({ target: e.target.value.trim() });
+                    if (e.target.value) setStyle('使用目标词');
+                  }}
+                />
+              )}
+            </>
           )}
           <button type="button" className="ec-start" onClick={start}>
             {busy === 'start' ? '正在出题…' : task ? '新建练习' : '开始练习'}
@@ -287,10 +294,12 @@ function Workspace({ memory }: { memory: string }) {
             <input type="checkbox" checked={light} onChange={(e) => setLight(e.target.checked)} />{' '}
             浅色工作区
           </label>
-          <label>
-            <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />{' '}
-            Auto Difficulty · 仅建议
-          </label>
+          {!pages && (
+            <label>
+              <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />{' '}
+              Auto Difficulty · 仅建议
+            </label>
+          )}
         </div>
       )}
       <div className="ec-tools">
@@ -317,7 +326,15 @@ function Workspace({ memory }: { memory: string }) {
             key={key}
             aria-pressed={config.mode === key}
             onClick={() => {
-              if (isKey(modes, key)) configure({ mode: key, target: '' });
+              if (isKey(modes, key)) {
+                if (pages)
+                  void dispatch({
+                    action: 'start',
+                    settings: { ...config, mode: key },
+                    request_id: newId(),
+                  });
+                else configure({ mode: key, target: '' });
+              }
             }}
           >
             {name}
@@ -487,28 +504,33 @@ function Workspace({ memory }: { memory: string }) {
                 ) : null}
                 {mode === 'refactor' && (
                   <div className="ec-style">
-                    <select
-                      aria-label="改写风格"
-                      value={style}
-                      onChange={(e) => {
-                        setStyle(e.target.value);
-                        setDiff(false);
-                      }}
-                    >
-                      {['自然', '简洁', '口语', '正式', '学术', '使用目标词'].map((x) => (
-                        <option key={x}>{x}</option>
-                      ))}
-                    </select>
-                    <button
-                      type="button"
-                      disabled={!!busy}
-                      onClick={() => {
-                        change('');
-                        setDiff(false);
-                      }}
-                    >
-                      写自己的句子
-                    </button>
+                    {!pages && (
+                      <>
+                        {' '}
+                        <select
+                          aria-label="改写风格"
+                          value={style}
+                          onChange={(e) => {
+                            setStyle(e.target.value);
+                            setDiff(false);
+                          }}
+                        >
+                          {['自然', '简洁', '口语', '正式', '学术', '使用目标词'].map((x) => (
+                            <option key={x}>{x}</option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          disabled={!!busy}
+                          onClick={() => {
+                            change('');
+                            setDiff(false);
+                          }}
+                        >
+                          写自己的句子
+                        </button>
+                      </>
+                    )}
                     {result?.rewrite && (
                       <button type="button" onClick={() => setDiff(!diff)}>
                         {diff ? '继续编辑' : '对比改写'}

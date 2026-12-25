@@ -49,3 +49,4 @@ web/.vite/
 .idea/
 .vscode/
 *.swp
+/web/dist-pages/

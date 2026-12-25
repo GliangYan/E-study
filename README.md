@@ -4,6 +4,8 @@
 
 **把今天背过的词，写进一句正确的英语，再用到一段合适的对话里。**
 
+### [▶ 免费在线体验](https://gliangyan.github.io/E-study/)
+
 [语法训练](#语法训练) · [情景对话](#情景对话) · [词汇与复习](#词汇与复习) · [工程难点](#工程难点) · [快速开始](#快速开始)
 
 </div>
@@ -14,7 +16,9 @@
 
 E-study 是一个可在本机运行的英语学习应用。**英语编译器**帮你定位句子中的问题，**情景对话**让你判断一句话是否符合场合。词典、错词本和间隔复习为两类练习提供词汇基础。
 
-> 想直接体验？按[快速开始](#快速开始)启动，进入「情景对话」，输入「餐厅点餐」即可复现下文的四轮演示，无需模型密钥。截图均使用演示账号和示例数据。
+**免登录，打开就能练。** 在[英语编译器](https://gliangyan.github.io/E-study/#/compiler)里直接提交第一句，试试定位错误，再把 `cancelled` 改成 `cancel`。也可以从[餐厅点餐](https://gliangyan.github.io/E-study/#/practice)、[单词拼写](https://gliangyan.github.io/E-study/#/vocab/study)或[猫咪复习](https://gliangyan.github.io/E-study/#/vocab/review)开始。
+
+> GitHub Pages 体验版提供 11 道预置练习、4 套对话和 14 个场景词。作答在浏览器内判定，进度保存在本机。截图使用演示数据。想自定义场景或使用模型判题，请按[快速开始](#快速开始)部署完整版。
 
 ## 语法训练
 
@@ -164,6 +168,19 @@ make dev
 make fetch-ecdict
 make import-ecdict
 ```
+
+### 本地预览在线体验版
+
+使用 Node.js 24 或更高版本。在仓库根目录运行以下命令，无需启动后端和数据库。
+
+```bash
+cd web
+npm ci
+npm run build:pages
+npm exec -- vite preview --mode pages --outDir dist-pages
+```
+
+访问终端显示的地址下的 `/E-study/`。体验版使用[独立前端入口](web/src/demo/main.tsx)和哈希路由，直接打开练习链接或刷新都能回到应用。GitHub Pages 从 `gh-pages` 分支根目录发布，更新源码后需要重新构建并发布 `web/dist-pages/` 里的文件。发布分支同时保留 `.nojekyll`、`LICENSE` 和对应的源码链接。
 
 ## 模型与隐私
 

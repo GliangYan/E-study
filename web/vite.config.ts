@@ -24,7 +24,20 @@ export default defineConfig(({ mode }) => {
   );
 
   return {
-    plugins: [react()],
+    base: mode === 'pages' ? '/E-study/' : '/',
+    plugins: [
+      react(),
+      mode === 'pages' && {
+        name: 'estudy-pages-entry',
+        transformIndexHtml: {
+          order: 'pre',
+          handler: (html) =>
+            html
+              .replace('/src/main.tsx', '/src/demo/main.tsx')
+              .replace('<title>E study</title>', '<title>E-study · 英语学习在线体验</title>'),
+        },
+      },
+    ],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

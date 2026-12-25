@@ -1,5 +1,6 @@
 # Build output and dependency trees are not ours to format.
 dist/
+dist-pages/
 coverage/
 node_modules/
 package-lock.json
