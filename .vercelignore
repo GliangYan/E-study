@@ -1,0 +1,23 @@
+# Only the browser demo and its four bundled scripts belong in a source build.
+**/*
+!vercel.json
+!LICENSE
+!web/
+!web/index.html
+!web/package.json
+!web/package-lock.json
+!web/tsconfig*.json
+!web/vite.config.ts
+!web/src/
+!web/src/**
+!web/scripts/
+!web/scripts/**
+!web/public/
+!web/public/**
+!contracts/
+!contracts/ai/
+!contracts/ai/scripted/
+!contracts/ai/scripted/*.json
+**/.env*
+**/.DS_Store
+**/*.log

@@ -40,6 +40,9 @@ __pycache__/
 # ---- Node -------------------------------------------------------------------------
 web/node_modules/
 web/dist/
+/web/dist-pages/
+/web/dist-vercel/
+.vercel/
 web/coverage/
 web/.vite/
 *.tsbuildinfo
@@ -49,4 +52,3 @@ web/.vite/
 .idea/
 .vscode/
 *.swp
-/web/dist-pages/

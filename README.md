@@ -182,6 +182,17 @@ npm exec -- vite preview --mode pages --outDir dist-pages
 
 访问终端显示的地址下的 `/E-study/`。体验版使用[独立前端入口](web/src/demo/main.tsx)和哈希路由，直接打开练习链接或刷新都能回到应用。GitHub Pages 从 `gh-pages` 分支根目录发布，更新源码后需要重新构建并发布 `web/dist-pages/` 里的文件。发布分支同时保留 `.nojekyll`、`LICENSE` 和对应的源码链接。
 
+### 部署到 Vercel
+
+在 Vercel 导入此仓库，项目根目录保留为仓库根目录，选择 Node.js 24。保留 [vercel.json](vercel.json) 中的构建设置。四套剧本位于 `contracts/ai/scripted/`，构建时需要和 `web/` 一起读取。体验版无需填写数据库地址、登录密钥或模型凭据。
+
+| 托管方式 | 从仓库根目录构建 | 发布目录 | 网站路径 |
+| --- | --- | --- | --- |
+| Vercel | `npm --prefix web run build:vercel` | `web/dist-vercel/` | `/` |
+| GitHub Pages | `npm --prefix web run build:pages` | `web/dist-pages/` | `/E-study/` |
+
+两个站点使用同一个体验版入口。浏览器按站点分别保存进度，换网址后不会自动同步学习记录。
+
 ## 模型与隐私
 
 | 配置 | 可以体验什么 |

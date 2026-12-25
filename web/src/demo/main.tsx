@@ -16,7 +16,7 @@ import '@/styles/tokens.css';
 import '@/styles/global.css';
 import './pages.css';
 
-// This entry is only built by build:pages. No login, API forwarding or server tokens.
+// Shared by the GitHub Pages and Vercel demo builds. No login, API forwarding or server tokens.
 http.raw.defaults.adapter = async (config) => {
   const path = config.url ?? '';
   const parsed: unknown = typeof config.data === 'string' ? JSON.parse(config.data) : {};
