@@ -1,0 +1,22 @@
+Earth surface, city lights, clouds, normal map and ocean specular mask
+Solar System Scope, https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+8k_earth_daymap.jpg and 8k_earth_nightmap.jpg resized to 4096 x 2048 and 2048 x 1024.
+8k_earth_clouds.jpg resized to 4096 x 2048. Mobile uses 2k_earth_clouds.jpg resized to 1536 x 768.
+2k_earth_normal_map.tif and 2k_earth_specular_map.tif converted to JPEG at 2048 x 1024.
+The maps are shaded, composited and animated by the application.
+
+Boulder 01, Rico Cilliers, Poly Haven
+https://polyhaven.com/a/boulder_01
+CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+The four steps are individually reshaped and decimated variants of one glTF source.
+Shared 1K base color, OpenGL normal, and AO/roughness/metalness maps converted to KTX2 and JPEG.
+
+Basis Universal transcoder, Binomial LLC, distributed with Three.js
+https://github.com/BinomialLLC/basis_universal
+Apache License 2.0, see basis-license.txt.
+
+The Milky Way panorama, ESO/S. Brunier, https://www.eso.org/public/images/eso0932a/
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Public 6000 x 3000 panorama resized to 4096 x 2048 and 2048 x 1024, rotated and graded in GLSL.
+stars.bin contains local peak coordinates, contrast and tint derived from this panorama.
