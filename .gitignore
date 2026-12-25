@@ -1,0 +1,51 @@
+# ---- secrets and local environment ------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.env-*
+.envrc
+.netrc
+.npmrc
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+/backups/
+
+# ---- runtime data and logs --------------------------------------------------------
+# Directory rules are anchored at the root of the repository: `logs/` would
+# match a directory of that name anywhere, and it hid web/src/pages/system/logs/.
+/.runtime/
+infra/local/.runtime/
+/logs/
+*.log
+/data/
+
+# ---- Rust -------------------------------------------------------------------------
+backend/target/
+
+# ---- Python -----------------------------------------------------------------------
+ai-service/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Node -------------------------------------------------------------------------
+web/node_modules/
+web/dist/
+web/coverage/
+web/.vite/
+*.tsbuildinfo
+
+# ---- editors and OS ---------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp

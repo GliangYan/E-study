@@ -1,0 +1,8 @@
+{
+  "mode": "given",
+  "topic": "餐厅点餐",
+  "category": null,
+  "difficulty": "B1",
+  "min_turns": 4,
+  "max_turns": 8
+}

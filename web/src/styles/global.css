@@ -1,0 +1,723 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--space);
+  accent-color: var(--solar);
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:where(button, a, input, summary, textarea):focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.app-surface {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: var(--app-page);
+  margin: 0 auto;
+  padding: var(--r8) var(--r8) var(--r16);
+}
+
+.page--centered {
+  padding-top: 96px;
+  text-align: center;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+  height: var(--app-header-height);
+  padding: 0 var(--r4);
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--r2);
+  margin-left: var(--r1);
+  font-size: var(--type-block);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.app-brand:hover {
+  color: var(--ink);
+}
+
+.primary-nav {
+  position: absolute;
+  top: var(--space-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: clamp(25px, 3.75vw, 58px);
+  font-size: clamp(15px, 1.14vw, 17px);
+  font-weight: 500;
+  color: #e0e9f5;
+  max-width: 49%;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.primary-nav:has(:nth-child(5)) {
+  gap: clamp(16px, 1.65vw, 28px);
+  font-size: 14px;
+}
+.primary-nav :is(button, a) {
+  position: relative;
+  height: var(--space-header);
+  flex: none;
+}
+.primary-nav .anticon {
+  font-size: 12px;
+}
+.primary-nav .is-hot::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 16px);
+  bottom: 0;
+  width: 32px;
+  height: 6px;
+  background: var(--solar-light);
+  clip-path: polygon(0 75%, 61% 75%, 61% 0, 100% 0, 100% 25%, 66% 25%, 66% 100%, 0 100%);
+}
+.app-user {
+  margin-left: auto;
+}
+
+.app-user-name {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-body {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--app-header-height));
+}
+
+.app-sider {
+  flex: none;
+  width: var(--app-sidebar-width);
+  /* The menu stays put while the page scrolls past it. */
+  position: sticky;
+  top: var(--app-header-height);
+  height: calc(100vh - var(--app-header-height));
+  padding: var(--r2) var(--r1);
+  overflow-y: auto;
+  background: var(--paper);
+  border-right: 1px solid var(--ink-hairline);
+}
+
+.app-sider[data-collapsed='true'] {
+  width: var(--app-sidebar-width-collapsed);
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* It takes the focus when somebody skips the menu; it is not a control, so it
+ * does not draw a ring around the whole page. */
+.app-content:focus {
+  outline: none;
+}
+
+.app-notice {
+  max-width: var(--app-page);
+  margin: var(--r4) auto 0;
+  padding: 0 var(--r8);
+}
+
+/* For whoever uses a keyboard: the first thing Tab reaches, and it goes
+ * straight to the page. Out of sight until it has that attention. */
+.skip-link {
+  position: absolute;
+  top: var(--r2);
+  left: var(--r2);
+  z-index: 100;
+  padding: var(--r2) var(--r3);
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--ink-hairline-strong);
+  border-radius: var(--corner-control);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Sign-in, sign-up and the password page: one narrow column a little above
+ * the middle, because there is nothing else to look at on them. */
+.auth-page {
+  max-width: 464px;
+  padding-top: clamp(var(--r8), 9vh, 96px);
+}
+
+.auth-page .app-brand {
+  margin: 0 0 var(--r6);
+}
+
+.account-sheet {
+  padding: var(--r8);
+  background: var(--sheet);
+  border-radius: var(--corner-panel);
+  border: 1px solid var(--ink-hairline);
+}
+
+.account-sheet h1.ant-typography {
+  margin: 0 0 var(--r6);
+  font-weight: 500;
+}
+
+.account-sheet .ant-btn-primary {
+  min-height: 40px;
+}
+
+.account-sheet .ant-form-item:last-of-type {
+  margin-bottom: var(--r6);
+}
+
+.auth-links {
+  margin: var(--r4) 0 0;
+  text-align: center;
+}
+
+.auth-links,
+.wait-notice {
+  color: var(--ink-soft);
+}
+
+.narrow-page {
+  max-width: 520px;
+}
+
+/* A page that lists things has more on it than one to read. */
+.page--wide {
+  max-width: 1280px;
+}
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r2) var(--r4);
+  margin-bottom: var(--r4);
+}
+
+.page-heading h1.ant-typography {
+  margin: 0;
+  font-weight: 500;
+}
+
+.page--wide .ant-table-content {
+  overflow-x: auto;
+}
+
+.page--wide .ant-table-content > table {
+  min-width: 800px;
+}
+
+.page--wide .ant-table-thead th.ant-table-cell {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.page--wide .ant-table-cell .ant-btn-link:not(.ant-btn-dangerous),
+.dictionary-row .table-actions .ant-btn-link:not(.ant-btn-dangerous) {
+  color: var(--ink-soft);
+}
+
+.page--wide .ant-table-cell .ant-btn-link:not(.ant-btn-dangerous):hover,
+.dictionary-row .table-actions .ant-btn-link:not(.ant-btn-dangerous):hover {
+  color: var(--pen);
+  text-decoration: underline;
+  text-underline-offset: var(--r1);
+}
+
+.page--wide .ant-btn-link:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 0;
+}
+
+.page--wide .ant-tag.current-session {
+  color: var(--pen);
+  background: var(--pen-wash);
+  border-color: transparent;
+}
+
+.page-notice {
+  margin-bottom: var(--r4);
+}
+
+/* The filters of a list, in one row that wraps when there is not the room. */
+.table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2) var(--r3);
+  margin-bottom: var(--r4);
+}
+
+.filter-control--text {
+  width: 220px;
+}
+
+.filter-control--choice {
+  width: 176px;
+}
+
+/* A moment picked to the second: the date, the time, and the icon. */
+.filter-control--time {
+  width: 208px;
+}
+
+/* The buttons of the filters, together: when the filters wrap, they wrap as one. */
+.table-filters__buttons {
+  display: flex;
+  gap: var(--r2);
+}
+
+/* A label and the control it names, as one thing: they never wrap apart. */
+.table-filters__field {
+  display: flex;
+  align-items: center;
+  gap: var(--r2);
+}
+
+/* What is wrong with the filters, on a line of its own under them. */
+.table-filters__problem {
+  flex-basis: 100%;
+}
+
+/* What was sent in a write, laid out to be read. */
+.log-params {
+  max-height: 320px;
+  margin: 0;
+  padding: var(--r2) var(--r3);
+  overflow: auto;
+  font-size: var(--type-note);
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+/* What can be done to one row: a few words, not a menu somebody has to open. */
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cell-with-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+/*
+ * One permission in the tree: its name, its code, and what it is, on one
+ * line. When the line is too short for all three, it is the code that gives
+ * way — cut with an ellipsis, whole in its tooltip — and never the name.
+ */
+.permission-entry {
+  display: flex;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 0;
+}
+
+.permission-entry > span {
+  white-space: nowrap;
+}
+
+.permission-entry code {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--type-note);
+  color: var(--ink-faint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.permission-entry .ant-tag {
+  flex: none;
+  margin-inline-end: 0;
+}
+
+/*
+ * A node of that tree may be cut short; the row does not run past the tree.
+ * The rows are as wide as the tree — not as their longest line — and inside
+ * a row it is the code that gives way.
+ */
+.permission-tree .ant-tree-list-holder-inner {
+  align-items: stretch;
+}
+
+.permission-tree .ant-tree-treenode,
+.permission-tree .ant-tree-node-content-wrapper,
+.permission-tree .ant-tree-title {
+  min-width: 0;
+}
+
+.permission-tree .ant-tree-title {
+  display: block;
+}
+
+/* A permission that is switched off: still there, to be switched back on, and shown as the one it is. */
+.permission-switched-off {
+  color: var(--ink-faint);
+}
+
+/* The icon of a page, before its name in the list. */
+.permission-icon {
+  display: inline-block;
+  margin-inline-end: var(--r2);
+  color: var(--pen);
+}
+
+/* An icon to choose, with its name after it. */
+.icon-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--r2);
+}
+
+/* An action that is part of a sentence, as "随机生成" is part of a hint: it
+   sits in the line like a word, and is not a button-shaped block in it. */
+.ant-form-extra .inline-action {
+  height: auto;
+  padding: 0;
+}
+
+/* A password to be copied and passed on: set so that each character stands alone. */
+.secret-to-pass-on {
+  font-family: var(--font-figure);
+  font-size: 16px;
+}
+
+/* The captcha: where its answer goes, and the picture next to it. */
+.captcha-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.captcha-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The picture is the button: clicking it brings another. */
+.captcha-image {
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.captcha-image img {
+  display: block;
+}
+
+.wait-notice {
+  display: block;
+  margin-bottom: var(--r4);
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: var(--r6) var(--r4) var(--r8);
+  }
+
+  .account-sheet {
+    padding: var(--r6) var(--r4);
+  }
+
+  .table-filters__field,
+  .table-filters .filter-control {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .table-filters__field {
+    flex-wrap: wrap;
+  }
+
+  .page--wide .ant-pagination {
+    flex-wrap: wrap;
+    row-gap: var(--r2);
+  }
+
+  .app-notice {
+    padding-inline: var(--r4);
+  }
+
+  /* An expanded menu must not squeeze the page to the width of a few characters. */
+  .app-sider[data-collapsed='false'] {
+    position: fixed;
+    z-index: 9;
+    box-shadow: 0 8px 24px var(--ink-hairline);
+  }
+
+  .app-header {
+    padding-inline: var(--r2);
+  }
+
+  .app-user-name {
+    max-width: 28vw;
+  }
+}
+
+/* One static Milky Way layer for non-WebGL routes, below all text and portals. */
+.app-surface {
+  isolation: isolate;
+  color: var(--text-primary);
+}
+.app-surface:not(:has(.space-shell))::before,
+.app-surface:not(:has(.space-shell))::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.app-surface::before {
+  background: url('/world/mobile/milky-way.jpg') center / cover no-repeat;
+  transform: rotate(-28deg) scale(2.05);
+  mix-blend-mode: screen;
+  filter: grayscale(0.7) sepia(0.45) hue-rotate(165deg) saturate(2.4) brightness(1.65);
+}
+.app-surface::after {
+  background:
+    radial-gradient(
+      ellipse 65% 88% at 49% 48%,
+      rgb(8 15 29 / 99%) 8%,
+      rgb(8 15 29 / 92%) 48%,
+      rgb(8 15 29 / 44%) 98%
+    ),
+    linear-gradient(0deg, var(--space), transparent 26%, transparent 84%, rgb(8 15 29 / 75%));
+}
+.app-surface:has(.auth-page)::after {
+  background: linear-gradient(105deg, rgb(8 15 29 / 32%), rgb(8 15 29 / 81%) 48%, var(--space) 74%);
+}
+.app-brand {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  gap: 10px;
+  margin: 0;
+  color: #eef4fd;
+}
+.space-mark {
+  color: var(--solar);
+  width: 34px;
+}
+.learning-shell {
+  --app-header-height: 84px;
+}
+.learning-shell .app-header {
+  padding-inline: var(--space-inset);
+  position: relative;
+  background: transparent;
+  border: none;
+}
+.learning-shell .app-user {
+  font-size: 15px;
+  max-width: 20vw;
+  padding-inline: 0;
+}
+.app-user .anticon-down {
+  font-size: 12px;
+}
+.learning-shell .primary-nav {
+  top: calc((var(--app-header-height) - var(--space-header)) / 2);
+}
+.primary-nav :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  gap: 9px;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color var(--quick);
+}
+.primary-nav :is(button, a):is(:hover, .is-hot, :focus-visible) {
+  color: var(--solar-light);
+}
+.primary-nav :focus-visible {
+  outline-offset: -2px;
+}
+.admin-shell .app-header,
+.admin-shell .app-sider {
+  background: rgb(8 15 29 / 88%);
+}
+.admin-shell .ant-table-wrapper {
+  --ant-table-header-bg: var(--galaxy);
+}
+.admin-shell .page--wide {
+  background: rgb(8 15 29 / 70%);
+}
+.account-sheet {
+  padding: var(--r6) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.account-sheet .ant-input-affix-wrapper,
+.account-sheet .ant-input:not(.ant-input-affix-wrapper input) {
+  background: var(--galaxy);
+}
+.auth-intro p {
+  margin: 0;
+  font-size: clamp(28px, 3.5vw, 52px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.auth-intro span[lang] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font:
+    400 clamp(16px, 1.7vw, 24px) Optima,
+    var(--font-read);
+  color: var(--solar-light);
+  margin-top: 12px;
+}
+.auth-intro span[lang]::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--solar);
+}
+@media (min-width: 900px) {
+  .auth-page {
+    display: grid;
+    grid-template-columns: 1fr minmax(330px, 380px);
+    gap: 8vw;
+    align-items: center;
+    max-width: 1200px;
+    min-height: 100svh;
+    padding: var(--r12);
+  }
+  .auth-page .app-brand {
+    position: absolute;
+    left: var(--space-inset);
+    top: var(--space-top);
+  }
+}
+@media (max-width: 899px) {
+  .auth-intro :is(p, span[lang]) {
+    display: none;
+  }
+  .auth-page {
+    background: rgb(8 15 29 / 80%);
+    min-height: 100svh;
+  }
+}
+@media (max-width: 760px) {
+  .app-surface::before {
+    transform: rotate(-28deg) scale(1.95);
+  }
+  .app-surface::after {
+    background: linear-gradient(
+      rgb(8 15 29 / 58%),
+      rgb(8 15 29 / 92%) 24%,
+      rgb(8 15 29 / 95%) 77%,
+      rgb(8 15 29 / 62%)
+    );
+  }
+  .app-brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  .space-mark {
+    width: 30px;
+  }
+  .learning-shell {
+    --app-header-height: 102px;
+  }
+  .learning-shell .app-header {
+    align-items: flex-start;
+    padding-top: 10px;
+    border-bottom: 1px solid var(--horizon);
+  }
+  .learning-shell .primary-nav {
+    top: 52px;
+    max-width: 94%;
+    gap: clamp(16px, 6vw, 36px);
+    font-size: 14px;
+  }
+  .learning-shell .app-user {
+    max-width: 40vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-content > main:not(:has(.cosmos)),
+  .auth-page {
+    animation: page-arrive var(--coming) var(--ease);
+  }
+  @keyframes page-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

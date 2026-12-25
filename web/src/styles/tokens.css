@@ -1,0 +1,67 @@
+:root {
+  --paper: #080f1d;
+  --sheet: #132238;
+  --sheet-raised: #213750;
+  --ink: #d4e1f0;
+  --ink-soft: #b5c8dd;
+  --ink-faint: #8eaed2;
+  --ink-hairline: rgb(142 174 210 / 20%);
+  --ink-hairline-strong: rgb(142 174 210 / 36%);
+  --pen: #d4b18a;
+  --pen-deep: #f3d0a6;
+  --pen-wash: rgb(212 177 138 / 12%);
+  --caution: #edbd79;
+  --right: #90cdbd;
+  --wrong: #f49791;
+  --space: var(--paper);
+  --galaxy: var(--sheet);
+  --starlight: var(--ink-faint);
+  --text-primary: var(--ink);
+  --solar: var(--pen);
+  --solar-light: var(--pen-deep);
+  --horizon: var(--ink-hairline);
+  --space-inset: 4.2%;
+  --space-top: clamp(12px, 3.6svh, 52px);
+  --space-header: 44px;
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei',
+    'Noto Sans SC', 'Segoe UI', sans-serif;
+  --font-read: 'Avenir Next', var(--font-ui);
+  --font-figure: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Sizes of type. Four are enough: a page says what it is, a block says what
+     it holds, the text says the rest, and a note says it quietly. */
+  --type-note: 13px;
+  --type-body: 14px;
+  --type-block: 16px;
+  --type-page: 20px;
+  --type-title: 28px;
+
+  /* Room, on a grid of four. */
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 12px;
+  --r4: 16px;
+  --r6: 24px;
+  --r8: 32px;
+  --r12: 48px;
+  --r16: 64px;
+
+  /* Corners. A control, a card, a panel; and what lies inside a corner takes
+     that corner less the padding between them. */
+  --corner-control: 6px;
+  --corner-card: 6px;
+  --corner-panel: 8px;
+
+  /* Time: one curve for everything; short for an answer, a little longer for what comes in. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --quick: 140ms;
+  --coming: 320ms;
+
+  /* The shell: how tall the header is, how wide the sidebar, how wide a page. */
+  --app-header-height: 64px;
+  --app-sidebar-width: 240px;
+  --app-sidebar-width-collapsed: 64px;
+  --app-page: 1040px;
+  --app-page-reading: 560px;
+}

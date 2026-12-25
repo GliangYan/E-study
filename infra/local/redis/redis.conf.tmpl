@@ -1,0 +1,39 @@
+# E study —— 项目本地 Redis 的配置。
+# 由 infra/local/ctl.sh 从 redis.conf.tmpl 渲染，不要直接编辑渲染后的副本。
+# 渲染后的文件包含密码，权限为 600，且不进 git。
+
+# ---- 网络：只接受本机连接，必须密码 --------------------------------------------
+bind 127.0.0.1
+protected-mode yes
+port {{REDIS_PORT}}
+requirepass {{ESTUDY_REDIS__PASSWORD}}
+
+# ---- 文件位置 -------------------------------------------------------------------
+dir {{ESTUDY_DATA_DIR}}/redis
+pidfile {{ESTUDY_DATA_DIR}}/redis/redis.pid
+logfile {{ESTUDY_DATA_DIR}}/log/redis.log
+
+# ---- 持久化：AOF 为主，RDB 作为补充 ---------------------------------------------
+appendonly yes
+appenddirname "aof"
+appendfsync everysec
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+save 900 1
+save 300 10
+save 60 10000
+
+# ---- 内存 ------------------------------------------------------------------------
+# v1 里“丢了用户就被登出”的状态数据和“丢了可以再算”的缓存共用一个实例。
+# 项目的每类键都带过期时间，所以只淘汰带过期时间的键，绝不淘汰无过期时间的键。
+maxmemory 512mb
+maxmemory-policy volatile-lru
+
+# ---- 观测 ------------------------------------------------------------------------
+slowlog-log-slower-than 10000
+slowlog-max-len 256
+latency-monitor-threshold 100
+
+# ---- 其他 ------------------------------------------------------------------------
+tcp-keepalive 300
+timeout 0

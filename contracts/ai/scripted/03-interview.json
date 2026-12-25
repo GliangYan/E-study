@@ -1,0 +1,84 @@
+{
+  "scenario": {
+    "title_zh": "求职面试",
+    "title_en": "A Job Interview",
+    "category": "面试",
+    "setting_en": "A meeting room at a small design company. The player is applying for a junior marketing job. Rachel leads the interview. She is friendly but professional.",
+    "other_name": "Rachel",
+    "other_role": "a hiring manager",
+    "other_gender": "female",
+    "other_look_en": "A woman in her late thirties with straight shoulder-length brown hair and glasses, wearing a grey blazer over a white blouse.",
+    "player_role": "a job candidate",
+    "goal_en": "Introduce yourself clearly, talk about your strengths with an example, and ask a good question at the end."
+  },
+  "turns": [
+    {
+      "other_line": "Thanks for coming in today. To start, could you tell me a little about yourself?",
+      "other_line_zh": "谢谢你今天过来。先简单介绍一下你自己吧？",
+      "options": [
+        { "text": "Of course. I graduated in marketing two years ago, and since then I've been running social media for a small bookstore.", "correct": true, "why": "简短地讲了教育和经历，重点突出，正是面试官想要的。" },
+        { "text": "My name is and I like and my favorite is.", "correct": false, "why": "句子没说完，信息残缺。" },
+        { "text": "That's a secret. Next question, please.", "correct": false, "why": "在这种场合拒绝回答最基本的面试问题，不合情理。" },
+        { "text": "I am 25 years old is my hobby football.", "correct": false, "why": "语法混乱，而且没有回答对方想了解的内容。" }
+      ],
+      "hint": "挑一两件最相关的经历，用 I've been …ing 讲到现在的工作。",
+      "expressions": [
+        { "text": "To start, …", "meaning": "首先……（引出第一个话题）" },
+        { "text": "a little about yourself", "meaning": "简单介绍一下你自己" }
+      ]
+    },
+    {
+      "other_line": "That sounds interesting. What would you say is your biggest strength?",
+      "other_line_zh": "听起来很有意思。你觉得自己最大的优点是什么？",
+      "options": [
+        { "text": "I am perfect at everything.", "correct": false, "why": "说法夸张、不真实，在面试里会留下不好的印象。" },
+        { "text": "I'd say I'm organised. For example, I plan every campaign a month ahead, and I've never missed a deadline.", "correct": true, "why": "先给出优点，再用具体例子支撑，很有说服力。" },
+        { "text": "My strength is I can lift 80 kilos.", "correct": false, "why": "答非所问：对方问的是和工作有关的优点。" },
+        { "text": "Strength? No, I am weak, sorry.", "correct": false, "why": "误解了词义，把“优点”当成了“力气”。" }
+      ],
+      "hint": "一个优点加一个例子：I'd say I'm … For example, …",
+      "expressions": [
+        { "text": "I'd say …", "meaning": "我会说……（委婉地提出看法）" },
+        { "text": "miss a deadline", "meaning": "错过截止时间" }
+      ]
+    },
+    {
+      "other_line": "Good example. And how do you handle it when several deadlines are close together?",
+      "other_line_zh": "不错的例子。那当几个截止日期挨得很近时，你会怎么处理？",
+      "options": [
+        { "text": "I list everything by how urgent it is, then tell my manager early if something might slip.", "correct": true, "why": "给出了清楚的做法，并提到提前沟通，显得可靠。" },
+        { "text": "I cry and go home.", "correct": false, "why": "不是认真回答，也没有展示处理压力的能力。" },
+        { "text": "Deadlines is not my problem, you fix it.", "correct": false, "why": "语气不礼貌，把责任推给别人。" },
+        { "text": "I handle it badly because I am lazy.", "correct": false, "why": "语法上说得通，但在面试中这样说等于自曝其短，不恰当。" }
+      ],
+      "hint": "先说怎么排优先级（urgent），再说会提前告诉别人。",
+      "expressions": [
+        { "text": "by how urgent it is", "meaning": "按紧急程度" },
+        { "text": "might slip", "meaning": "可能会延期" }
+      ]
+    },
+    {
+      "other_line": "That's helpful to know. We've covered most of what I wanted to ask. Do you have any questions for me?",
+      "other_line_zh": "这很有参考价值。我想问的基本都问到了。你有什么想问我的吗？",
+      "options": [
+        { "text": "How much money do you make?", "correct": false, "why": "打听面试官个人的收入，不符合职场礼仪。" },
+        { "text": "No, I don't care about this job.", "correct": false, "why": "非常不恰当，等于直接表示不在乎这份工作。" },
+        { "text": "Yes — what does success look like in this role after the first six months?", "correct": true, "why": "问了一个体现思考深度的问题，既关心岗位又显得专业。" },
+        { "text": "Question is a strange word isn't it.", "correct": false, "why": "答非所问，没有回应对方的邀请。" }
+      ],
+      "hint": "问一个关于这个岗位的问题，比如半年后做成什么样算成功。",
+      "expressions": [
+        { "text": "What does success look like in this role?", "meaning": "这个岗位做得好会是什么样子？（面试结尾的好问题）" }
+      ]
+    }
+  ],
+  "meta": {
+    "model": "scripted",
+    "prompt_version": 0,
+    "elapsed_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retries": 0,
+    "demo": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "portrait",
+  "scenario": {
+    "title_zh": "餐厅点餐",
+    "title_en": "Ordering at a Restaurant",
+    "category": "餐饮",
+    "setting_en": "A small, busy Italian restaurant on a Friday evening. The player has just been seated and given a menu. Daniel, the waiter, is friendly and will offer specials, take the order and check back during the meal.",
+    "other_name": "Daniel",
+    "other_role": "a friendly waiter",
+    "other_gender": "male",
+    "other_look_en": "A man in his early thirties with short dark curly hair and a neat beard, wearing a white shirt and a dark green apron.",
+    "player_role": "a customer",
+    "goal_en": "Order a meal politely, ask about a dish you do not know, and ask for the bill."
+  }
+}

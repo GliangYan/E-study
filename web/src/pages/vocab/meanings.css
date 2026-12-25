@@ -1,0 +1,14 @@
+/* What a word means, as a dictionary prints it. A page that shows it larger says so there. */
+
+.word-meaning {
+  margin: 0;
+}
+
+/* The part of speech is what is set apart. */
+.word-pos {
+  font-family: var(--font-read);
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--pen);
+}

@@ -1,0 +1,58 @@
+# E study —— 项目自有 MySQL 实例的配置。
+# 由 infra/local/ctl.sh 从 my.cnf.tmpl 渲染，不要直接编辑渲染后的副本。
+#
+# 端口 3307：与本机上已有的 MySQL（默认 3306）互不影响。
+# 数据目录、套接字、日志都放在 ESTUDY_DATA_DIR 下，删掉该目录即可彻底清除。
+
+[mysqld]
+basedir      = {{MYSQL_BASEDIR}}
+datadir      = {{ESTUDY_DATA_DIR}}/mysql
+tmpdir       = {{ESTUDY_DATA_DIR}}/mysql-tmp
+socket       = {{ESTUDY_DATA_DIR}}/mysql.sock
+pid-file     = {{ESTUDY_DATA_DIR}}/mysql.pid
+port         = {{MYSQL_PORT}}
+bind-address = 127.0.0.1
+# 项目不使用 X 协议端口。
+mysqlx       = 0
+
+# ---- 字符集与时区 -------------------------------------------------------------
+character-set-server = utf8mb4
+collation-server     = utf8mb4_0900_ai_ci
+default-time-zone    = '+00:00'
+sql_mode             = STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+
+# ---- 连接 ---------------------------------------------------------------------
+max_connections      = 100
+wait_timeout         = 1800
+interactive_timeout  = 1800
+
+# ---- InnoDB：按“开发机上还同时跑着其他服务”来定大小 ---------------------------
+innodb_buffer_pool_size = 256M
+innodb_log_file_size    = 64M
+innodb_log_files_in_group = 2
+innodb_flush_log_at_trx_commit = 1
+innodb_file_per_table   = 1
+innodb_print_all_deadlocks = 1
+
+# ---- 持久化：开启 binlog，可按时间点恢复 ---------------------------------------
+server-id                  = 1
+log_bin                    = {{ESTUDY_DATA_DIR}}/mysql-binlog/binlog
+binlog_format              = ROW
+binlog_expire_logs_seconds = 604800
+sync_binlog                = 1
+
+# ---- 日志 ---------------------------------------------------------------------
+log-error        = {{ESTUDY_DATA_DIR}}/log/mysql.log
+log_error_verbosity = 2
+slow_query_log   = 1
+slow_query_log_file = {{ESTUDY_DATA_DIR}}/log/mysql-slow.log
+long_query_time  = 1
+
+# ---- 加固 ---------------------------------------------------------------------
+local_infile    = 0
+symbolic-links  = 0
+
+[client]
+host   = 127.0.0.1
+port   = {{MYSQL_PORT}}
+socket = {{ESTUDY_DATA_DIR}}/mysql.sock

@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc", "import", "jsx-a11y", "promise", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/only-export-components": ["error", { "allowConstantExport": true }],
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+
+    // Outside the two categories above, and too valuable to leave out.
+    "react/rules-of-hooks": "error",
+    "react/button-has-type": "error",
+    "react/jsx-no-target-blank": "error",
+    "no-misused-promises": "error",
+    "no-unsafe-argument": "error",
+    "no-unsafe-assignment": "error",
+    "no-unsafe-call": "error",
+    "no-unsafe-member-access": "error",
+    "no-unsafe-return": "error",
+    "no-explicit-any": "error",
+    "no-non-null-assertion": "error",
+    "no-var": "error",
+    "import/no-cycle": "error",
+
+    // Rules of the categories above that do not fit this code base.
+    // The automatic JSX runtime imports React itself.
+    "react/react-in-jsx-scope": "off",
+    // Style sheets, locales and test setup are imported for their side effects.
+    "import/no-unassigned-import": "off",
+    // axios documents `axios.create()`, not a named import.
+    "import/no-named-as-default-member": "off",
+    // A helper that captures nothing is still clearer next to its only caller.
+    "unicorn/consistent-function-scoping": "off"
+  },
+  // The interface types are written by `npm run gen:api`, not by hand.
+  "ignorePatterns": ["dist", "coverage", "src/shared/api/schema.d.ts"]
+}

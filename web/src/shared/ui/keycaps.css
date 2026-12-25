@@ -1,0 +1,48 @@
+/*
+ * A set of words as a row of keys: one small square for each word. This is the
+ * detail by which the application is known, and it is the same on every page —
+ * a key filled for a word got right, red for one missed, outlined for the one
+ * on screen, hollow for one still to come.
+ */
+.keycaps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.keycap {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink-hairline-strong);
+}
+
+.keycap[data-key='done'] {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.keycap[data-key='missed'] {
+  background: var(--wrong);
+  box-shadow: none;
+}
+
+.keycap[data-key='now'] {
+  background: var(--pen-wash);
+  box-shadow: inset 0 0 0 2px var(--pen);
+}
+
+.keycaps--compact {
+  gap: 4px;
+}
+
+.keycaps--compact .keycap {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}

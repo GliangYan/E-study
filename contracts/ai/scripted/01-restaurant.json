@@ -1,0 +1,84 @@
+{
+  "scenario": {
+    "title_zh": "餐厅点餐",
+    "title_en": "Ordering at a Restaurant",
+    "category": "餐饮",
+    "setting_en": "A small, busy Italian restaurant on a Friday evening. The player has just been seated and given a menu. Daniel, the waiter, is friendly and will offer specials, take the order and check back during the meal.",
+    "other_name": "Daniel",
+    "other_role": "a friendly waiter",
+    "other_gender": "male",
+    "other_look_en": "A man in his early thirties with short dark curly hair and a neat beard, wearing a white shirt and a dark green apron.",
+    "player_role": "a customer",
+    "goal_en": "Order a meal politely, ask about a dish you do not know, and ask for the bill."
+  },
+  "turns": [
+    {
+      "other_line": "Good evening! Welcome to Trattoria Verde. Are you ready to order, or would you like a few more minutes?",
+      "other_line_zh": "晚上好！欢迎光临 Verde 小馆。您是现在点餐，还是再看几分钟菜单？",
+      "options": [
+        { "text": "Give me food now.", "correct": false, "why": "太生硬、不礼貌，像是在下命令。" },
+        { "text": "A few more minutes, please. It's my first time here — what would you recommend?", "correct": true, "why": "先礼貌地回应，再请对方推荐，既自然又把话题往前推了一步。" },
+        { "text": "I am a menu.", "correct": false, "why": "语法不对，意思也讲不通：应该是“我还在看菜单”。" },
+        { "text": "The restaurant is closed, so I will go home.", "correct": false, "why": "答非所问：对方在问你要不要现在点餐。" }
+      ],
+      "hint": "先回答“还需要几分钟”，再请他推荐一道菜。",
+      "expressions": [
+        { "text": "Would you recommend …?", "meaning": "你会推荐……吗？请人推荐时很常用。" },
+        { "text": "a few more minutes", "meaning": "再几分钟" }
+      ]
+    },
+    {
+      "other_line": "Of course, take your time. The mushroom risotto is very popular tonight, and the lemon chicken is also excellent.",
+      "other_line_zh": "当然，您慢慢看。今晚蘑菇意式烩饭很受欢迎，柠檬鸡也很棒。",
+      "options": [
+        { "text": "The risotto sounds great. Could you tell me if it contains any nuts? I'm allergic.", "correct": true, "why": "点了自己想要的菜，又礼貌地问清过敏的事，信息给得很清楚。" },
+        { "text": "I eat everything, no problem, I die maybe.", "correct": false, "why": "表达混乱，把严重的过敏说得像玩笑，对方没法判断。" },
+        { "text": "What is a restaurant?", "correct": false, "why": "答非所问，和当前的话题无关。" },
+        { "text": "You are wrong, I want pizza now.", "correct": false, "why": "语气不礼貌，像是在指责对方。" }
+      ],
+      "hint": "先表示想点烩饭，再用 Could you tell me if … 问坚果的事。",
+      "expressions": [
+        { "text": "Could you tell me if …?", "meaning": "你能告诉我……是否……吗？比直接问更客气。" },
+        { "text": "I'm allergic to …", "meaning": "我对……过敏" }
+      ]
+    },
+    {
+      "other_line": "Good question — the risotto has pine nuts, but I can ask the kitchen to leave them out. Would you like that?",
+      "other_line_zh": "问得好——烩饭里有松子，不过我可以让厨房不加。您要这样做吗？",
+      "options": [
+        { "text": "No nuts for me because nuts is bad.", "correct": false, "why": "意思能猜到，但语法有误（nuts is 应为 nuts are），理由也不准确。" },
+        { "text": "Maybe yes maybe no, you decide.", "correct": false, "why": "把该由自己决定的事推给了服务员，没有给出明确答复。" },
+        { "text": "Yes, please. And could I get a glass of sparkling water as well?", "correct": true, "why": "清楚地答应了对方的提议，又顺手加了一项需求，礼貌而完整。" },
+        { "text": "I want to buy a ticket to Rome.", "correct": false, "why": "答非所问：这里是餐厅，不是售票处。" }
+      ],
+      "hint": "先说“好的，麻烦了”，再加一句 Could I get …?",
+      "expressions": [
+        { "text": "Could I get … as well?", "meaning": "我还能要一份……吗？as well 表示“也、还”。" }
+      ]
+    },
+    {
+      "other_line": "Of course. Everything should be out in about fifteen minutes. Can I bring you anything else while you wait?",
+      "other_line_zh": "当然。菜品大约十五分钟后上齐。等的时候还需要别的吗？",
+      "options": [
+        { "text": "Bring me everything on the menu.", "correct": false, "why": "不合常理，也不是你真正想要的，会让对方为难。" },
+        { "text": "I no need nothing.", "correct": false, "why": "双重否定把意思弄反了，语法也不对。" },
+        { "text": "Fifteen minutes? That's ridiculous, you're too slow.", "correct": false, "why": "语气不礼貌：直接指责对方，在这个场合不合适。" },
+        { "text": "Nothing else for now, thanks. Could I have some bread while I wait?", "correct": true, "why": "先婉拒了别的推荐，再提出一个小请求，语气友好。" }
+      ],
+      "hint": "先用 No, thank you / Nothing else 婉拒，再提一个小请求。",
+      "expressions": [
+        { "text": "for now", "meaning": "目前、暂且" },
+        { "text": "Could I have … while I wait?", "meaning": "等的时候我能先要一点……吗？" }
+      ]
+    }
+  ],
+  "meta": {
+    "model": "scripted",
+    "prompt_version": 0,
+    "elapsed_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retries": 0,
+    "demo": true
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "scenario": {
+    "title_zh": "团队会议上发言",
+    "title_en": "Speaking Up in a Team Meeting",
+    "category": "职场",
+    "setting_en": "A weekly team meeting at a small company. The team is discussing why a recent product launch got little attention. The player is a newer member of the team. Priya leads the meeting.",
+    "other_name": "Priya",
+    "other_role": "a team leader",
+    "other_gender": "female",
+    "other_look_en": "A woman in her late twenties with long black hair in a braid, wearing a mustard-yellow sweater.",
+    "player_role": "a team member",
+    "goal_en": "Share an idea politely, disagree without causing offence, and offer to take on a task."
+  },
+  "turns": [
+    {
+      "other_line": "Alright, everyone, the launch didn't get the attention we hoped for. Does anyone have any thoughts on why?",
+      "other_line_zh": "好了各位，这次上线没有获得我们期望的关注。有人想过原因吗？",
+      "options": [
+        { "text": "It's all Dave's fault. Dave ruined everything.", "correct": false, "why": "把责任推到具体同事身上，语气伤人，不适合开会时说。" },
+        { "text": "I might be wrong, but I think we announced it too late. Maybe we could tease it earlier next time.", "correct": true, "why": "用 I might be wrong 缓和语气，观点清楚，还给了建议。" },
+        { "text": "The launch is a kind of food.", "correct": false, "why": "答非所问，意思也讲不通。" },
+        { "text": "I have thought no, nothing, bye.", "correct": false, "why": "句子不成立，也没有表达任何观点。" }
+      ],
+      "hint": "先缓和语气（I might be wrong, but …），再说你的看法。",
+      "expressions": [
+        { "text": "I might be wrong, but …", "meaning": "我可能说得不对，不过……（委婉地提出看法）" },
+        { "text": "tease", "meaning": "预热、预告（新产品上线前）" }
+      ]
+    },
+    {
+      "other_line": "That's a fair point. So you'd suggest we start promoting earlier. How early do you mean?",
+      "other_line_zh": "有道理。所以你是建议我们更早开始宣传。你说的“更早”是提前多久？",
+      "options": [
+        { "text": "Early means early, you know, early.", "correct": false, "why": "没有回答“多久”，只是重复了对方的话。" },
+        { "text": "Ask Dave, he knows everything.", "correct": false, "why": "既没有回答，又把同事牵扯进来，不合适。" },
+        { "text": "Roughly two weeks before launch, with a short teaser, then daily posts in the last week.", "correct": true, "why": "给出了具体的时间和做法，回答得很实在。" },
+        { "text": "I suggest we eat lunch now.", "correct": false, "why": "答非所问，和讨论的话题无关。" }
+      ],
+      "hint": "给一个大致的时间（roughly two weeks before），再说具体怎么做。",
+      "expressions": [
+        { "text": "That's a fair point.", "meaning": "有道理（认可对方的观点）。" },
+        { "text": "roughly", "meaning": "大致、大约" }
+      ]
+    },
+    {
+      "other_line": "Two weeks — that sounds doable. We'd need someone to write the teaser copy though. Would you be comfortable taking that on?",
+      "other_line_zh": "两周——听起来可行。不过需要有人来写预告文案。你愿意来负责这件事吗？",
+      "options": [
+        { "text": "Yes, I can do that. If someone can brief me on the key features, I'll have a draft by Thursday.", "correct": true, "why": "接下了任务，说明了需要什么，并给出时间，非常专业。" },
+        { "text": "No, work is for other people.", "correct": false, "why": "非常不职业，会让同事觉得你不愿承担。" },
+        { "text": "I am a draft on Thursday.", "correct": false, "why": "语法不对，意思也讲不通。" },
+        { "text": "Thursday is a day and I am a person.", "correct": false, "why": "答非所问，没有回应对方的请求。" }
+      ],
+      "hint": "先答应（Yes, I can do that），再说你什么时候能给出初稿。",
+      "expressions": [
+        { "text": "take that on", "meaning": "承担这件事" },
+        { "text": "brief me on …", "meaning": "给我简单介绍一下……" }
+      ]
+    },
+    {
+      "other_line": "Thursday works. I'll send you the feature list this afternoon. Thanks, everyone — that's it for today unless there's anything else.",
+      "other_line_zh": "周四可以。今天下午我把功能清单发给你。谢谢大家，今天就这样，没有别的要说的话就散会。",
+      "options": [
+        { "text": "Meeting bad, me go.", "correct": false, "why": "表达不规范、不专业，也不清楚。" },
+        { "text": "I have one more complaint about Dave.", "correct": false, "why": "在没有依据的情况下继续指责同事，不合适。" },
+        { "text": "What is a meeting? Goodbye everyone.", "correct": false, "why": "答非所问，也不符合已经开完会的情境。" },
+        { "text": "Nothing from me. Thanks, Priya — I'll follow up with the draft this week.", "correct": true, "why": "得体地收尾：确认没有补充，并重申会跟进。" }
+      ],
+      "hint": "先说没有补充（Nothing from me），再说你会跟进。",
+      "expressions": [
+        { "text": "that's it for today", "meaning": "今天就这样（会议结束时说）" },
+        { "text": "follow up", "meaning": "跟进" }
+      ]
+    }
+  ],
+  "meta": {
+    "model": "scripted",
+    "prompt_version": 0,
+    "elapsed_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retries": 0,
+    "demo": true
+  }
+}

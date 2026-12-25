@@ -1,0 +1,25 @@
+# APP_ENV=test 时的覆盖配置，供自动化测试使用。
+#
+# 这里的密钥是公开的测试值，只能用于测试：config 校验会在 production 环境拒绝它们。
+
+[database]
+name = "estudy_test"
+
+[migration]
+name = "estudy_test"
+
+[redis]
+key_prefix = "estudy:test:"
+
+[auth]
+jwt_secret = "test-only-jwt-secret-0123456789abcdef0123456789abcdef"
+# 测试要算很多次密码哈希，所以用 Argon2 允许的最低成本。production 的下限由 config 校验把关。
+argon2_memory_kib = 1024
+argon2_iterations = 1
+
+[ai]
+internal_token = "test-only-internal-token-0123456789abcdef0123456789"
+
+[log]
+level = "warn"
+format = "console"

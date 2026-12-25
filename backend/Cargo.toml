@@ -1,0 +1,64 @@
+[package]
+name = "estudy-backend"
+version = "0.1.0"
+edition = "2024"
+# The toolchain in use (see rust-toolchain.toml); dependencies are resolved against it.
+rust-version = "1.100"
+description = "E study backend service"
+publish = false
+license = "GPL-3.0-only"
+
+[lib]
+name = "estudy_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "estudy-backend"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22.1"
+anyhow = "1.0.105"
+argon2 = "0.6"
+axum = "0.8.9"
+chrono = { version = "0.4.45", features = ["serde"] }
+config = "0.15.25"
+# Reading ECDICT's `ecdict.csv` when the pool of words is imported. It reads the
+# 66 MB file row by row, so the file is never held in memory at once.
+csv = "1.4.0"
+dotenvy = "0.15.7"
+jsonwebtoken = { version = "12", default-features = false, features = ["rust_crypto"] }
+metrics = "0.24"
+metrics-exporter-prometheus = "0.18"
+metrics-process = "2.4.3"
+rand = "0.10"
+redis = { version = "1.2.2", features = ["tokio-comp", "connection-manager"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11"
+# `json`: the options, the attempts and the expressions of a turn are kept in JSON columns.
+sqlx = { version = "0.8.6", features = ["runtime-tokio", "tls-rustls-ring", "mysql", "chrono", "migrate", "macros", "json"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+# Calling a file service by hand, from a handler that picks the file.
+tokio-stream = "0.1"
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["trace", "timeout", "limit", "set-header", "cors", "fs", "catch-panic"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+# The interface document, written at compile time from the handlers. `chrono`
+# for the fields that carry a moment.
+utoipa = { version = "6.0.0", features = ["chrono"] }
+# The files of the browsable page for it. `vendored` keeps them inside the
+# binary: the build does not download them, and nothing is loaded from
+# someone else's server when the page opens. The framework integrations are
+# not taken: the page has a policy of its own, and the crate's own page
+# carries an inline script that it would not allow.
+utoipa-swagger-ui = { version = "10.0.2", features = ["vendored"] }
+uuid = { version = "1.26.1", features = ["v7", "serde"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+# Tests look at what the service left in Redis: cache entries and their TTL.
+redis = { version = "1.2.2", features = ["tokio-comp", "connection-manager"] }

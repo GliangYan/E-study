@@ -1,0 +1,14 @@
+{
+  "sentence_en": "The customer called to cancel the order.",
+  "sentence_zh": "顾客打电话来取消了订单。",
+  "meaning": null,
+  "meta": {
+    "model": "qwen3.7-flash",
+    "prompt_version": 1,
+    "elapsed_ms": 1840,
+    "input_tokens": 512,
+    "output_tokens": 96,
+    "retries": 0,
+    "demo": false
+  }
+}

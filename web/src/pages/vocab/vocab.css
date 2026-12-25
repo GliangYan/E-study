@@ -1,0 +1,957 @@
+.study {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--app-header-height));
+  color: var(--ink);
+}
+
+.study *,
+.study *::before,
+.study *::after {
+  box-sizing: border-box;
+}
+
+.study h1,
+.study h2,
+.study p {
+  margin-top: 0;
+  color: inherit;
+}
+
+.study button,
+.study select,
+.study input {
+  font: inherit;
+}
+
+.study button,
+.study a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.study button {
+  cursor: pointer;
+}
+
+.study button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.study :focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 2px;
+}
+
+/* One column, as wide as a dictionary page: the word has room, and the eye
+ * does not travel from one side of the screen to the other. */
+.study-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--r8) var(--r8) var(--r16);
+}
+
+/* ---- The top of the page: which dictionary, how far, and a key for each word */
+
+.study-header {
+  display: grid;
+  grid-template-areas: 'title' 'numbers';
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--r1) var(--r4);
+}
+
+.study-header h1 {
+  grid-area: title;
+  margin-bottom: 0;
+  font-size: var(--type-block);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.study-position {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.study-numbers {
+  grid-area: numbers;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r4);
+  margin-bottom: 0;
+  font-size: var(--type-note);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* A rule under the top of the page, as under the headwords it lists. */
+.study-keys {
+  margin-top: var(--r3);
+  padding-bottom: var(--r4);
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+/* ---- The entry: the word, how it is said, what it means, a sentence */
+
+/* The entry is in the middle of what is left of the window under the top of the
+ * page, and no closer to it than this. */
+.study-entry {
+  margin: auto 0;
+  padding-top: var(--r12);
+}
+
+/* How a word is said comes before what it means, beside it — as in a dictionary. */
+.study-word {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--r6);
+  /* The letters are sized against the room there is here for them. */
+  container-type: inline-size;
+}
+
+.study-typing {
+  grid-column: 1 / -1;
+}
+
+/* The field that takes the keys lies over the letters, unseen: a click on the
+ * word is a click on it, and focusing it scrolls to the word, not away. */
+.study-typing {
+  position: relative;
+}
+
+.study-letters {
+  --letter: 0.62;
+  position: relative;
+  display: inline-block;
+  min-height: 1.2em;
+  padding: var(--r1) 0 var(--r2);
+  /* A letter takes about 0.62 of the font's size, counting the room between
+     letters. What the page says of the word is how many letters its longest
+     word has: a long one is made smaller, not broken in the middle. */
+  font-family: var(--font-read);
+  font-size: calc(clamp(48px, 8vw, 96px) * var(--study-scale, 1));
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  user-select: none;
+}
+
+@supports (font-size: 1cqw) {
+  .study-letters {
+    font-size: min(
+      calc(clamp(48px, 8vw, 96px) * var(--study-scale, 1)),
+      calc((100cqw - 2px) / (var(--study-longest, 1) * var(--letter)))
+    );
+  }
+}
+
+.study-letter {
+  display: inline-block;
+  transition: color var(--quick) var(--ease);
+}
+
+/* Keep untyped letters legible against the globe-free reading surface. */
+.study-letter-todo {
+  color: var(--starlight);
+}
+
+.study-letter-next,
+.study-letter-done {
+  color: var(--ink);
+}
+
+.study-letter-wrong {
+  color: var(--wrong);
+  animation: study-shake 0.3s;
+}
+
+.study-cursor {
+  display: inline-block;
+  width: 0.04em;
+  min-width: 3px;
+  height: 0.84em;
+  margin: 0 0.03em 0 0.01em;
+  border-radius: 2px;
+  background: var(--pen);
+  vertical-align: -0.08em;
+  animation: study-blink 1.1s steps(1) infinite;
+}
+
+.study-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Unseen, and clicked through: the letters under it take the click, and give it the keyboard. */
+  opacity: 0;
+  pointer-events: none;
+  /* Smaller than this, a phone zooms the page in when the field is focused. */
+  font-size: 16px;
+  color: transparent;
+  caret-color: transparent;
+}
+
+/* Where the line to write on would be, the word says that a click brings the keyboard. */
+.study-focus-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--pen);
+  white-space: nowrap;
+  transform: translateY(50%);
+}
+
+.study-sound {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r2);
+  margin: var(--r2) 0 0;
+  font-family: var(--font-read);
+  font-size: var(--type-page);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* The way a word is said is written between two strokes. */
+.study-sound > [lang='en']::before,
+.study-sound > [lang='en']::after {
+  content: '/';
+}
+
+.study-again {
+  font-family: var(--font-ui);
+  font-size: var(--type-note);
+  color: var(--pen);
+}
+
+/* On this page what a word means is said at the size of its sentence. */
+.study .word-meaning {
+  margin: var(--r2) 0 0;
+  font-size: var(--type-page);
+  line-height: 1.5;
+}
+
+.study-sentence {
+  margin: var(--r2) 0 0;
+  font-family: var(--font-read);
+  font-size: var(--type-page);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* A sentence is not read comfortably over more than this. */
+.study-sentence,
+.study-sentence-zh {
+  max-width: 40em;
+}
+
+.study-sentence-zh {
+  margin: var(--r1) 0 0;
+  font-size: var(--type-body);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.study-sentence-waiting {
+  font-family: var(--font-ui);
+  font-size: var(--type-body);
+  color: var(--ink-faint);
+}
+
+.study-hint {
+  display: block;
+  min-height: var(--r6);
+  margin: var(--r6) 0 0;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---- What there is to press */
+
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r3);
+}
+
+.study-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--r2);
+  min-height: 40px;
+  padding: 0 var(--r4);
+  border: 1px solid transparent;
+  border-radius: var(--corner-control);
+  font-size: var(--type-body);
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color var(--quick) var(--ease),
+    border-color var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+}
+
+.study-button .anticon {
+  font-size: 16px;
+}
+
+.study-button.primary {
+  color: var(--space);
+  border-color: var(--pen);
+  background: var(--pen);
+}
+
+.study-button.primary:hover {
+  border-color: var(--pen-deep);
+  background: var(--pen-deep);
+}
+
+.study-button.secondary {
+  color: var(--ink);
+  border-color: var(--ink-hairline-strong);
+  background: var(--sheet);
+}
+
+.study-button.secondary:hover {
+  border-color: var(--starlight);
+  background: var(--sheet-raised);
+}
+
+.study-button.quiet {
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+.study-button.quiet:hover {
+  color: var(--pen);
+  background: var(--pen-wash);
+}
+
+/* ---- Nothing to type: waiting, nothing to study, the summary */
+
+.study-empty,
+.study-summary {
+  max-width: var(--app-page-reading);
+  margin: auto;
+  padding: var(--r8);
+  border: 1px solid var(--ink-hairline);
+  border-radius: var(--corner-card);
+  background: var(--sheet);
+}
+
+.study-empty h1,
+.study-summary h1 {
+  margin-bottom: var(--r2);
+  font-size: var(--type-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.study-empty p,
+.study-summary p {
+  margin-bottom: var(--r4);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.study-summary-dictionary {
+  margin-bottom: var(--r1);
+  font-size: var(--type-body);
+}
+
+.study-empty > a,
+.study-summary-actions > a,
+.study-summary-actions > button {
+  margin-right: var(--r2);
+}
+
+.study-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r1) var(--r6);
+  font-variant-numeric: tabular-nums;
+}
+
+.study-figures b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.study-summary-note {
+  color: var(--ink);
+}
+
+.study-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+  margin-top: var(--r6);
+}
+
+/* ---- The sound settings */
+
+.study-gear {
+  gap: var(--r2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: var(--corner-control);
+  font-size: 16px;
+  color: var(--ink-soft);
+  background: transparent;
+  transition:
+    color var(--quick) var(--ease),
+    background-color var(--quick) var(--ease);
+}
+
+.study-gear:hover,
+.study-gear[aria-expanded='true'] {
+  color: var(--pen);
+  background: var(--pen-wash);
+}
+
+.study-settings-panel {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + var(--r2));
+  max-height: 60dvh;
+  overflow: auto;
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: var(--r4);
+  border: 1px solid var(--ink-hairline-strong);
+  border-radius: var(--corner-card);
+  background: var(--sheet);
+  box-shadow: 0 8px 24px rgb(1 5 14 / 30%);
+  text-align: left;
+}
+
+.study-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--r3);
+  margin: 0 0 var(--r3);
+  font-size: var(--type-body);
+}
+
+.study-setting:last-of-type {
+  margin-bottom: 0;
+}
+
+.study-setting-name {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.study-setting output {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.study-setting input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--pen);
+}
+
+.study-setting select {
+  min-width: 0;
+  max-width: 190px;
+  padding: 4px var(--r2);
+  border: 1px solid var(--ink-hairline-strong);
+  border-radius: var(--corner-control);
+  font-size: var(--type-note);
+  line-height: 24px;
+  color: var(--ink);
+  background: var(--sheet);
+}
+
+.study-choice {
+  margin-left: var(--r3);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.study-choice input,
+.study-setting-sound input {
+  margin-right: var(--r1);
+  accent-color: var(--pen);
+}
+
+.study-setting-sound {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.study-settings-note {
+  margin: var(--r3) 0 0;
+  font-size: var(--type-note);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---- Motion: a cursor that blinks, a wrong key that shakes. Nothing else moves. */
+
+@keyframes study-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes study-shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* ---- Windows with less room */
+
+@media (max-width: 800px) {
+  .study-content {
+    padding: var(--r6) var(--r4) var(--r12);
+  }
+
+  .study-entry {
+    padding-top: var(--r8);
+  }
+
+  .study-letters {
+    font-size: calc(clamp(40px, 11vw, 72px) * var(--study-scale, 1));
+  }
+
+  @supports (font-size: 1cqw) {
+    .study-letters {
+      font-size: min(
+        calc(clamp(40px, 11vw, 72px) * var(--study-scale, 1)),
+        calc((100cqw - 2px) / (var(--study-longest, 1) * var(--letter)))
+      );
+    }
+  }
+
+  /* One under the other: there is not the room beside. */
+  .study-word {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .study-focus-hint {
+    position: static;
+    display: inline-block;
+    margin-top: var(--r2);
+    transform: none;
+  }
+
+  .study-empty,
+  .study-summary {
+    padding: var(--r6) var(--r4);
+  }
+}
+
+@media (max-width: 480px) {
+  .study-content {
+    padding: var(--r4) var(--r3) var(--r8);
+  }
+
+  .study-letters {
+    font-size: calc(clamp(36px, 12vw, 56px) * var(--study-scale, 1));
+  }
+
+  @supports (font-size: 1cqw) {
+    .study-letters {
+      font-size: min(
+        calc(clamp(36px, 12vw, 56px) * var(--study-scale, 1)),
+        calc((100cqw - 2px) / (var(--study-longest, 1) * var(--letter)))
+      );
+    }
+  }
+
+  .study-sound,
+  .study .word-meaning,
+  .study-sentence {
+    font-size: var(--type-block);
+  }
+
+  .study-button {
+    padding: 0 var(--r3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study *,
+  .study *::before,
+  .study *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.study-preview {
+  max-height: 55vh;
+  overflow: auto;
+  padding-left: var(--r6);
+}
+.study-preview li {
+  padding: var(--r2) 0;
+  border-bottom: 1px solid var(--ink-hairline);
+}
+.study-preview strong {
+  font: 500 var(--type-page) var(--font-read);
+}
+.study-preview span:not(.word-meaning span) {
+  color: var(--pen);
+  font-size: var(--type-note);
+}
+.study-preview p {
+  margin: 0;
+}
+
+.study-word :is(.word-meaning, .study-sound, .study-sentence) {
+  font-size: calc(var(--type-page) * var(--study-scale, 1));
+}
+.study-notes {
+  grid-column: 1/-1;
+  margin-top: var(--r4);
+  border-top: 1px solid var(--ink-hairline);
+  font-size: calc(var(--type-body) * var(--study-scale, 1));
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.study-notes > div {
+  display: grid;
+  grid-template-columns: 3em 1fr;
+  margin-top: var(--r2);
+}
+.study-notes > div > span,
+.study-variants {
+  color: var(--ink-soft);
+}
+.study-notes [lang='en'] {
+  font-family: var(--font-read);
+  color: var(--ink);
+}
+.study-notes summary {
+  cursor: pointer;
+  color: var(--pen);
+  font-size: var(--type-note);
+}
+.study-tags,
+.study-variants,
+.study-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r1) var(--r3);
+}
+.study-tags span {
+  font-size: var(--type-note);
+  color: var(--pen);
+  padding: 0 var(--r2);
+  background: var(--pen-wash);
+  border-radius: var(--corner-control);
+}
+.study-tools {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  position: relative;
+  margin-top: var(--r6);
+  padding: var(--r3) 0;
+  border-top: 1px solid var(--ink-hairline);
+  justify-content: center;
+  color: var(--ink-soft);
+  font-size: var(--type-body);
+}
+.study-tools > button,
+.study-accents button,
+.study-tools select,
+.study-tools .study-gear {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--ink-hairline);
+  background: var(--sheet);
+  padding: 0 var(--r3);
+  min-height: 36px;
+  border-radius: var(--corner-control);
+}
+.study-tools button:is([aria-pressed='true'], [aria-expanded='true'], :hover) {
+  background: var(--pen-wash);
+  color: var(--pen);
+  border-color: var(--pen);
+}
+.study-tools .study-setting select {
+  min-width: 0;
+  max-width: 75%;
+}
+
+.word-examples,
+.word-clue {
+  grid-column: 1/-1;
+}
+.word-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--r2);
+}
+.word-example button,
+.study-preview button {
+  border: none;
+  background: var(--pen-wash);
+  color: var(--pen);
+  cursor: pointer;
+  border-radius: var(--corner-control);
+  padding: var(--r2);
+}
+.word-example .study-sentence-zh {
+  grid-column: 1/-1;
+}
+.word-examples summary,
+.smart-path {
+  color: var(--pen);
+  margin-top: var(--r3);
+  font-size: var(--type-note);
+}
+.word-examples summary {
+  cursor: pointer;
+}
+.word-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r4);
+}
+.word-more details[open] {
+  flex-basis: 100%;
+}
+.word-more p {
+  white-space: pre-line;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.smart-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--r2);
+  margin: var(--r4) 0;
+}
+.smart-options button {
+  background: var(--sheet);
+  border: 1px solid var(--ink-hairline);
+  padding: var(--r3);
+  cursor: pointer;
+  color: var(--ink);
+  border-radius: var(--corner-card);
+}
+.smart-options button:hover {
+  background: var(--pen-wash);
+}
+.identify-word {
+  font: normal clamp(32px, 7vw, 80px) var(--font-read);
+  overflow-wrap: anywhere;
+}
+
+.study-header h1 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.study-position {
+  margin-left: var(--r2);
+  font-size: 14px;
+}
+.study-numbers {
+  align-items: center;
+  gap: var(--r3);
+}
+.study-numbers .ant-btn {
+  height: 30px;
+  padding: 0 4px;
+}
+.study-entry {
+  padding: clamp(24px, 6vh, 64px) 0 var(--r6);
+}
+.study-letters {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.study-letter-next {
+  color: #f5f8ff;
+}
+.study-letter-done {
+  color: var(--solar-light);
+}
+.study-word {
+  gap: 0 var(--r6);
+}
+.study-entry .study-word {
+  padding-bottom: var(--r2);
+}
+.word-example {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--r6);
+  gap: var(--r1) var(--r3);
+}
+.word-example .study-sentence {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.word-example button {
+  width: 36px;
+  height: 36px;
+  background: none;
+  font-size: 17px;
+}
+.word-example button:hover {
+  background: var(--pen-wash);
+}
+.word-example .study-sentence-zh {
+  font-size: 16px;
+  margin: 0;
+}
+.study-hint,
+.study-entry > p[role='alert'] {
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+.study-entry > p[role='alert'] {
+  margin: 4px 0;
+}
+.study-actions {
+  margin-top: var(--r4);
+}
+.study-tools {
+  gap: 8px;
+  margin-top: auto;
+  justify-content: flex-start;
+}
+.study-tools > button,
+.study-accents button,
+.study-tools .study-gear {
+  background: none;
+  border-color: transparent;
+  padding: 0 9px;
+}
+.study-tools > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.study-tools select {
+  padding: 0 8px;
+}
+.study-tools .study-gear {
+  border-color: var(--horizon);
+}
+.study-tools .study-settings-panel {
+  background: var(--galaxy);
+  border-color: var(--ink-hairline-strong);
+}
+.smart-path {
+  margin: 0 0 6px;
+  color: var(--ink-faint);
+}
+@media (min-width: 900px) {
+  .study-header {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'title numbers';
+    margin-bottom: 6px;
+  }
+  .study-numbers {
+    justify-content: flex-end;
+  }
+  .study-entry {
+    padding-inline: clamp(12px, 5vw, 82px);
+  }
+  .study-tools > label:first-of-type {
+    margin-left: auto;
+  }
+}
+@media (max-width: 640px) {
+  .study-tools {
+    column-gap: 4px;
+  }
+  .study-tools > button,
+  .study-accents button,
+  .study-tools .study-gear {
+    padding: 0 6px;
+  }
+  .study-numbers {
+    gap: 0 8px;
+  }
+  .study-numbers .ant-btn {
+    font-size: 13px;
+    padding: 0;
+  }
+  .study-word :is(.word-meaning, .study-sound, .study-sentence) {
+    font-size: calc(17px * var(--study-scale, 1));
+  }
+  .study-entry {
+    padding: var(--r6) 0;
+  }
+}
+
+.study-settings-panel .study-setting {
+  margin-bottom: var(--r3);
+}
+.study-tools :is(button, select) {
+  min-height: 40px;
+}
+.study-accents {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 4px;
+}
+.study-tools:has(> select) .study-accents {
+  margin-left: auto;
+}
+@media (max-width: 720px) {
+  .study-tools:has(> select) .study-accents {
+    margin-left: 0;
+  }
+  .study-tools .study-settings {
+    margin-left: auto;
+  }
+  .study-numbers {
+    row-gap: 4px;
+  }
+  .study-tools {
+    row-gap: 8px;
+  }
+  .study-tools > select {
+    max-width: 100%;
+  }
+  .word-example button {
+    height: 44px;
+  }
+}

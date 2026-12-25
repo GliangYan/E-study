@@ -1,0 +1,228 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.home .page-heading {
+  margin-bottom: var(--r2);
+}
+
+.home-date {
+  margin: 0;
+  font-size: var(--type-body);
+  color: var(--ink-soft);
+}
+
+.home-waiting {
+  color: var(--ink-soft);
+}
+
+.home-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--r4);
+}
+
+.home-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--r4);
+  padding: var(--r4);
+  border: 1px solid var(--ink-hairline);
+  border-radius: var(--corner-card);
+  background: var(--sheet);
+}
+
+/* The side cards are shorter: less room above and below, and the same room at the sides, so that all three line up. */
+.home-block--side {
+  padding: var(--r6) var(--r8);
+}
+
+.home-block--words {
+  grid-column: 1 / -1;
+  gap: var(--r6);
+  padding: var(--r8);
+}
+
+.home-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--r2);
+}
+
+.home-block h2.ant-typography {
+  margin: 0;
+}
+
+/* Below the set a block says its name at the size of the text under it. */
+.home-block--side h2.ant-typography {
+  font-size: var(--type-block);
+}
+
+/* ---- What a block counts: the figure large, what is said of it small */
+
+.home-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r4) var(--r8);
+  margin: 0;
+}
+
+.home-figures dt {
+  margin-bottom: 0;
+  font-size: var(--type-note);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.home-figures dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.home-figures dd b {
+  font-weight: 600;
+}
+
+/* A total, a unit: said after the figure, in the size of the text. */
+.home-figures dd > span {
+  font-size: var(--type-body);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* In a block of less to say the figures are a size smaller. */
+.home-block--side .home-figures dd {
+  font-size: var(--type-page);
+}
+
+.home-block--side .home-figures dd > span {
+  font-size: var(--type-note);
+}
+
+/* ---- The set as a row of keys, and how far it is */
+
+.home-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r2) var(--r3);
+}
+
+.home-progress > span:last-child {
+  font-size: var(--type-note);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.home-said,
+.home-done {
+  margin: 0;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.home-done {
+  font-size: var(--type-page);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* What can be done sits at the foot of the block, whatever the length of what is above it. */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r2);
+  margin-top: auto;
+}
+
+/* ---- The status of the backend: one line at the foot, as small as it can be and still be read */
+
+.home-footer {
+  margin-top: auto;
+  padding-top: var(--r8);
+}
+
+.home-status {
+  margin: 0;
+  font-size: var(--type-note);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.home-status output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r4);
+}
+
+/* A check that failed is the one thing here that is worth a colour. */
+.home-status-word--waiting,
+.home-status-check--failed {
+  color: var(--caution);
+}
+
+@media (max-width: 680px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-block--words,
+  .home-block--side {
+    padding: var(--r4);
+  }
+
+  .home-figures {
+    gap: var(--r3) var(--r6);
+  }
+
+  .home-figures dd {
+    font-size: var(--type-page);
+  }
+}
+
+.space-shell .home {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  padding-top: var(--r16);
+  outline: none;
+}
+.space-shell .home-block {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: var(--r8) 0;
+  border-top: 1px solid var(--horizon);
+}
+.space-shell .home-grid {
+  column-gap: var(--r12);
+  row-gap: 0;
+}
+.space-shell .home-figures dd {
+  color: var(--text-primary);
+}
+.space-shell .home-footer {
+  border-top: 1px solid var(--horizon);
+}
+
+.space-shell .home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/world/mobile/milky-way.jpg') center / cover;
+  opacity: 0.19;
+  filter: grayscale(0.75) sepia(0.35) hue-rotate(165deg);
+  mask-image: radial-gradient(ellipse 50% 48% at 50% 45%, black, transparent);
+}

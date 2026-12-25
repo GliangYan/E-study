@@ -1,0 +1,85 @@
+{
+  "scenario": {
+    "title_zh": "酒店入住",
+    "title_en": "Checking In at a Hotel",
+    "category": "出行",
+    "setting_en": "The lobby of a mid-range city hotel at three in the afternoon. The player has a reservation for two nights but has not stayed here before. Margaret works at the front desk.",
+    "other_name": "Margaret",
+    "other_role": "a front desk receptionist",
+    "other_gender": "female",
+    "other_look_en": "A woman in her forties with shoulder-length black hair tied back, wearing a navy blazer and a small name badge.",
+    "player_role": "a guest",
+    "goal_en": "Check in, confirm the booking details, and ask about breakfast and the Wi-Fi."
+  },
+  "turns": [
+    {
+      "other_line": "Good afternoon, welcome to the Harbor Hotel. How can I help you today?",
+      "other_line_zh": "下午好，欢迎来到港湾酒店。请问有什么可以帮您？",
+      "options": [
+        { "text": "Hi, I have a reservation under the name Lin. I'd like to check in, please.", "correct": true, "why": "直接说明来意，报上预订用的名字，信息完整又礼貌。" },
+        { "text": "I want a room now, quick.", "correct": false, "why": "语气生硬，像在催促，也没有说明有预订。" },
+        { "text": "The weather is nice today, isn't it?", "correct": false, "why": "答非所问：在办理入住的柜台，这句话没有推进事情。" },
+        { "text": "I am reservation.", "correct": false, "why": "语法不对：应该是“I have a reservation”。" }
+      ],
+      "hint": "报上预订用的姓氏，再说 you'd like to check in。",
+      "expressions": [
+        { "text": "under the name …", "meaning": "以……的名字（预订、登记）" },
+        { "text": "I'd like to …", "meaning": "我想要……，比 I want 客气。" }
+      ]
+    },
+    {
+      "other_line": "Let me see… Yes, Mr. Lin, a double room for two nights, city view. Could I have your passport, please?",
+      "other_line_zh": "我查一下……有的，林先生，城景双人间，两晚。请出示一下您的护照好吗？",
+      "options": [
+        { "text": "No, you can't have it, it's mine.", "correct": false, "why": "在酒店登记时出示证件是正常要求，这样拒绝不合情理。" },
+        { "text": "Here you are. By the way, is breakfast included in my rate?", "correct": true, "why": "递上证件的同时顺便问清早餐，自然又有条理。" },
+        { "text": "My passport is in my bag is blue.", "correct": false, "why": "语法混乱，句子拼在一起，意思不清。" },
+        { "text": "I don't have a name.", "correct": false, "why": "答非所问：对方要的是证件。" }
+      ],
+      "hint": "把护照递过去常说 Here you are，然后问 Is breakfast included …?",
+      "expressions": [
+        { "text": "Here you are.", "meaning": "给您。递东西时说。" },
+        { "text": "Is breakfast included?", "meaning": "含早餐吗？" }
+      ]
+    },
+    {
+      "other_line": "Thank you. Breakfast is included — it's served from seven to ten in the restaurant on the second floor. Would you like a room on a higher floor?",
+      "other_line_zh": "谢谢。房费含早餐，七点到十点在二楼的餐厅。您想要高一点的楼层吗？",
+      "options": [
+        { "text": "Give me the best room or I call police.", "correct": false, "why": "非常不礼貌，带有威胁，完全不适合这个场合。" },
+        { "text": "Yes no yes.", "correct": false, "why": "没有给出可理解的回答。" },
+        { "text": "Yes, a higher floor would be great, if possible. And what's the Wi-Fi password?", "correct": true, "why": "接受了提议又不失礼貌（if possible），并把想问的事一次问清。" },
+        { "text": "Breakfast is a kind of room.", "correct": false, "why": "意思讲不通，和对方的问题也没有关系。" }
+      ],
+      "hint": "先答应（a higher floor would be great），再问 Wi-Fi。",
+      "expressions": [
+        { "text": "if possible", "meaning": "如果可以的话，让请求更客气。" },
+        { "text": "What's the Wi-Fi password?", "meaning": "Wi-Fi 密码是多少？" }
+      ]
+    },
+    {
+      "other_line": "Certainly. Here's your key card — room 1208, twelfth floor. The Wi-Fi password is on the card. Enjoy your stay!",
+      "other_line_zh": "当然。这是您的房卡，1208 房，十二楼。Wi-Fi 密码在卡上。祝您入住愉快！",
+      "options": [
+        { "text": "OK bye give me money.", "correct": false, "why": "答非所问，也不礼貌。" },
+        { "text": "I am a twelfth floor.", "correct": false, "why": "语法不对：人不会“是”一个楼层。" },
+        { "text": "Where is my passport? You lost it!", "correct": false, "why": "毫无根据地指责对方，语气不恰当。" },
+        { "text": "Thank you so much for your help. One last thing — what time is check-out?", "correct": true, "why": "先致谢，再问最后一个实际问题，收尾得体。" }
+      ],
+      "hint": "先说 Thank you，再用 What time is check-out? 收尾。",
+      "expressions": [
+        { "text": "Enjoy your stay!", "meaning": "祝您入住愉快（酒店常用语）。" },
+        { "text": "check-out", "meaning": "退房" }
+      ]
+    }
+  ],
+  "meta": {
+    "model": "scripted",
+    "prompt_version": 0,
+    "elapsed_ms": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "retries": 0,
+    "demo": true
+  }
+}

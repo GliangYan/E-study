@@ -1,0 +1,8 @@
+# Build output and dependency trees are not ours to format.
+dist/
+coverage/
+node_modules/
+package-lock.json
+
+# Written by `npm run gen:api` from the interface document, not by hand.
+src/shared/api/schema.d.ts

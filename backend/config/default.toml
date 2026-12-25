@@ -1,0 +1,138 @@
+# Rust 后端的默认配置。
+#
+# 取值优先级（从低到高）：
+#   1. 本文件（编译进可执行文件）
+#   2. config/<APP_ENV>.toml（编译进可执行文件：test.toml、production.toml）
+#   3. 环境变量，命名为 ESTUDY_<节名>__<字段名>，例如 ESTUDY_DATABASE__PASSWORD
+#
+# 密钥永远不写在这里：它们只能来自环境变量（本机开发时来自仓库根目录的 .env）。
+
+[app]
+name = "estudy-backend"
+
+[server]
+host = "127.0.0.1"
+port = 8000
+# 单个请求的最长处理时间。慢操作应当做成后台任务加轮询，不要挂在这个时限内。
+request_timeout_secs = 30
+# 请求体的大小上限（字节），默认 1 MiB。
+body_limit_bytes = 1048576
+# 本服务前面是否有自己管理的反向代理，由它如实填写 X-Forwarded-For。
+# 关闭时一律取 TCP 连接的对端地址；打开后取该请求头的第一个地址。
+trust_forwarded_for = false
+# 是否提供接口文档（/api/docs 和 /api/docs/openapi.json），不需要登录。
+# 开发和测试时开着方便；production 默认关闭：文档把接口一五一十地告诉了任何人。
+docs_enabled = true
+
+[log]
+# tracing 的过滤指令，例如 "info"、"debug,sqlx=warn"。
+level = "info"
+# json：结构化日志，一行一条，适合日志系统。console：人眼可读，适合本机开发。
+format = "json"
+
+[database]
+# 运行账号：只能读写数据。表结构由 [migration] 账号管理。
+host = "127.0.0.1"
+port = 3307
+name = "estudy"
+user = "estudy_app"
+password = ""
+max_connections = 10
+acquire_timeout_secs = 5
+
+[migration]
+# 只给 `make migrate` 使用的账号。
+host = "127.0.0.1"
+port = 3307
+name = "estudy"
+user = "estudy_ddl"
+password = ""
+max_connections = 2
+acquire_timeout_secs = 5
+
+[redis]
+host = "127.0.0.1"
+port = 6379
+password = ""
+# 本项目的每个键都以它开头，便于区分和排查。
+key_prefix = "estudy:"
+connection_timeout_ms = 3000
+
+[auth]
+# 访问令牌的签名密钥，至少 32 个字符。
+jwt_secret = ""
+access_token_ttl_secs = 900
+refresh_token_ttl_secs = 604800
+# 同一个用户最多同时保持的登录会话数，超过时最早的会话被挤掉。
+max_sessions_per_user = 5
+# 是否开放自助注册。
+registration_enabled = true
+# 同一个账号连续失败这么多次后被锁定。
+max_failed_attempts = 5
+# 锁定持续的时间（秒）。
+lockout_secs = 900
+# 同一个账号失败这么多次后，登录需要验证码。
+captcha_after_failures = 3
+# 验证码的有效期（秒）。
+captcha_ttl_secs = 300
+# 同一个 IP 每分钟最多申请的验证码次数。每申请一个，Redis 里就多一个要存活几分钟的键。
+captcha_rate_limit_per_minute = 30
+# 同一个 IP 每分钟最多的登录尝试次数。
+login_rate_limit_per_minute = 10
+# 同一个 IP 每分钟最多的注册次数。
+register_rate_limit_per_minute = 5
+# 同一个 IP 每分钟最多的续期次数（每个客户端大约每 15 分钟续期一次）。
+refresh_rate_limit_per_minute = 60
+# 用户表为空时自动创建的管理员账号。只在第一次启动时使用。
+admin_username = "admin"
+# 它的初始密码（8 到 64 位），只来自环境变量；留空则不创建，此时服务会拒绝启动并说明原因。
+# 首次登录后必须修改。
+admin_initial_password = ""
+# 存放刷新令牌的 Cookie 的名字。
+refresh_cookie_name = "estudy_refresh"
+# 刷新 Cookie 是否只通过 HTTPS 发送。本机开发用 HTTP，所以关闭；production 必须开启。
+cookie_secure = false
+# 密码哈希（Argon2id）的成本：内存（KiB）、迭代次数、并行度。
+# 默认值是 OWASP 的推荐下限（m=19456, t=2, p=1）。production 不允许低于它。
+argon2_memory_kib = 19456
+argon2_iterations = 2
+argon2_parallelism = 1
+
+[ai]
+base_url = "http://127.0.0.1:8001"
+# 调用 AI 服务时的内部令牌，至少 32 个字符。
+internal_token = ""
+# 每一种调用各给一个时限（秒），都要比 AI 服务自己的时限长（那边是 90、60、30 秒）：
+# 这样先放弃的总是 AI 服务，后端拿得到它给出的原因，而不是一个笼统的超时。
+dialogue_timeout_secs = 120
+illustration_timeout_secs = 75
+speech_timeout_secs = 45
+
+[practice]
+# 情景对话。
+# 一个玩家每天最多开始多少局。只数模型写的局，演示内容（没有配置模型时）不数；0 表示不限。
+daily_session_limit = 20
+# “开始一局”这一个请求的最长处理时间（秒）。它要等 AI 服务写完对话（最多 [ai] 的 120 秒），
+# 再等两张画画完（最多 75 秒），所以必须大于这两个时限之和；其余接口仍然是 [server] 的 request_timeout_secs。
+start_timeout_secs = 200
+# 取当前一轮时，最多等多少秒把这一轮的 5 段朗读补齐；没等到的那几段先没有语音，文件到了再取就有了。
+speech_wait_secs = 10
+
+[vocab]
+# 单词学习。
+# 一份任务默认学几个新词（页面上叫“每日目标”）；每本词典可以自己改，1 到 100。
+per_day_default = 20
+# 一份任务最多收多少个到期复习：每日目标乘以它。
+review_cap_multiple = 3
+# 单个词计入用时的上限（毫秒）：页面开着就走开了，不至于把整段等待都算成学习。
+max_word_ms = 120000
+# 用户自建的一本词典最多收多少个词。
+custom_dictionary_max_words = 2000
+# 等模型给一个词补例句的时限（秒）。
+detail_timeout_secs = 30
+# 一个词最多请模型补几次例句或释义；都失败了，这个词就没有例句。
+detail_max_attempts = 3
+
+[storage]
+# 语音文件等本地数据的位置。~ 会在运行时展开。
+data_dir = "~/.local/var/estudy"
