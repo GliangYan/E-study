@@ -280,12 +280,13 @@ async fn login_returns_tokens_and_sets_a_session() {
     assert!(!user.is_superuser);
     assert_eq!(
         user.menus.len(),
-        2,
-        "the dialogue and the folder of the vocabulary study are on the menu from the start"
+        3,
+        "dialogue, listening and the folder of the vocabulary study are on the menu from the start"
     );
     assert_eq!(user.menus[0].path, "/practice");
-    assert_eq!(user.menus[1].path, "/vocab");
-    assert_eq!(user.menus[1].code, "vocab:study:view");
+    assert_eq!(user.menus[1].path, "/listening");
+    assert_eq!(user.menus[2].path, "/vocab");
+    assert_eq!(user.menus[2].code, "vocab:study:view");
     assert!(!user.must_change_password);
 
     let session = service

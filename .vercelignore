@@ -1,4 +1,4 @@
-# Only the browser demo and its four bundled scripts belong in a source build.
+# Only the browser demo and its fixed scripts belong in a source build.
 **/*
 !vercel.json
 !LICENSE
@@ -15,6 +15,7 @@
 !web/public/
 !web/public/**
 !contracts/
+!contracts/listening.json
 !contracts/ai/
 !contracts/ai/scripted/
 !contracts/ai/scripted/*.json

@@ -738,13 +738,14 @@ async fn me_returns_the_users_permissions_and_menus() {
     let menus = me["menus"].as_array().expect("menus");
     assert_eq!(
         menus.len(),
-        2,
-        "the dialogue and the folder of the vocabulary study are on the menu from the start"
+        3,
+        "dialogue, listening and the folder of the vocabulary study are on the menu from the start"
     );
     assert_eq!(menus[0]["code"], "practice:dialogue:view");
     assert_eq!(menus[0]["path"], "/practice");
     assert_eq!(menus[0]["children"].as_array().unwrap().len(), 0);
-    let vocabulary = &menus[1];
+    assert_eq!(menus[1]["path"], "/listening");
+    let vocabulary = &menus[2];
     assert_eq!(vocabulary["code"], "vocab:study:view");
     assert_eq!(vocabulary["path"], "/vocab");
     let pages: Vec<&str> = vocabulary["children"]
@@ -796,8 +797,8 @@ async fn the_super_administrator_sees_every_menu() {
     let menus = me["menus"].as_array().expect("menus");
     assert_eq!(
         menus.len(),
-        3,
-        "the dialogue, the folder of the vocabulary study, and the system folder"
+        4,
+        "dialogue, listening, the folder of the vocabulary study, and the system folder"
     );
     let folder = menus
         .iter()

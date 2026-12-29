@@ -227,7 +227,7 @@ async fn answer(State(script): State<Arc<Mutex<Script>>>, request: Request) -> R
         });
         match parts.uri.path() {
             "/readyz" => script.readiness.clone(),
-            "/internal/v1/dialogue" => script.dialogue.clone(),
+            "/internal/v1/dialogue" | "/internal/v1/listening" => script.dialogue.clone(),
             "/internal/v1/illustration" => script.illustration.clone(),
             "/internal/v1/speech" => script.speech.clone(),
             "/internal/v1/word" => script.word.clone(),

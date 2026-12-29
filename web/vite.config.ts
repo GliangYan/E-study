@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+import { checkListening } from './scripts/check-listening.ts';
 import { PREBUNDLED } from './scripts/prebundled.ts';
 
 // The Rust backend during development. Override with VITE_BACKEND_ORIGIN in web/.env.local
@@ -14,7 +15,8 @@ const DEFAULT_BACKEND_ORIGIN = 'http://127.0.0.1:8000';
 // is same-origin, so cookies work without CORS.
 const PROXIED_PATHS = ['/api', '/readyz', '/media'];
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
+  if (command === 'build') checkListening();
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const proxy = Object.fromEntries(
     PROXIED_PATHS.map((path) => [

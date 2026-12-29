@@ -1,0 +1,147 @@
+.ls-lobby {
+  max-width: 860px;
+  gap: var(--r6);
+}
+.ls-lobby h1 {
+  margin-bottom: var(--r2);
+}
+.ls-generator,
+.ls-role {
+  display: grid;
+  gap: var(--r4);
+  min-width: 0;
+}
+.ls-generator {
+  padding-bottom: var(--r6);
+  border-bottom: 1px solid var(--horizon);
+}
+.ls-role {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.ls-role legend {
+  font-size: var(--type-page);
+  margin-bottom: var(--r3);
+}
+.ls-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--r3);
+}
+.listening .ls-roles button {
+  position: relative;
+  align-items: end;
+  justify-content: start;
+  border: 2px solid transparent;
+  color: white;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: center;
+  box-shadow: inset 0 -74px 48px -32px rgb(3 9 18 / 97%);
+  min-height: clamp(108px, 15vw, 175px);
+  font-size: var(--type-page);
+  font-weight: 550;
+}
+.listening .ls-roles button[aria-pressed='true'] {
+  border-color: var(--pen-deep);
+}
+.ls-roles .anticon {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  border-radius: 50%;
+  color: var(--pen-deep);
+  background: var(--paper);
+}
+.ls-role-input {
+  position: relative;
+}
+.ls-role-input input {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  height: 50px;
+  padding: 0 48px 0 14px;
+  border-radius: var(--corner-control);
+  border: 1px solid var(--ink-hairline-strong);
+  background: var(--sheet);
+}
+.ls-role-input input::placeholder {
+  color: var(--ink-faint);
+}
+.listening .ls-role-input button {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+}
+.ls-resume {
+  justify-content: space-between;
+  font-size: var(--type-body);
+  display: flex;
+  gap: var(--r2);
+  flex-wrap: wrap;
+  background: var(--pen-wash);
+  padding: var(--r3);
+  border-radius: var(--corner-control);
+}
+.ls-generate-actions .primary {
+  margin-left: auto;
+}
+.ls-middle .ls-identity {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  border-radius: var(--corner-control);
+  background: var(--glass);
+  padding: 8px 14px;
+  text-align: center;
+}
+.ls-stage .ls-choices button {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  .ls-roles {
+    gap: 6px;
+  }
+  .listening .ls-roles button {
+    font-size: 15px;
+    padding: 8px 4px;
+    justify-content: center;
+  }
+  .ls-role-input input {
+    font-size: 16px;
+  }
+  .ls-generate-actions fieldset {
+    width: 100%;
+  }
+  .ls-generate-actions fieldset button {
+    flex: 1;
+  }
+  .ls-generate-actions .primary {
+    width: 100%;
+  }
+  .ls-generate-actions .ls-row {
+    gap: 4px;
+  }
+  .ls-generate-actions button {
+    padding: 8px 12px;
+  }
+  .ls-generator {
+    gap: 12px;
+  }
+}
+.ls-generate-actions fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}

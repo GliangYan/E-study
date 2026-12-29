@@ -529,6 +529,8 @@ pub async fn delete_test_user(state: &AppState, username: &str) {
     for statement in [
         "DELETE FROM `biz_practice_turn`
          WHERE `session_id` IN (SELECT `id` FROM `biz_practice_session` WHERE `user_id` = ?)",
+        "DELETE FROM biz_listening_best WHERE user_id = ?",
+        "DELETE FROM biz_listening_session WHERE user_id = ?",
         "DELETE FROM `biz_practice_session` WHERE `user_id` = ?",
     ] {
         sqlx::query(statement)

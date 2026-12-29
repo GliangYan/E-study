@@ -1,0 +1,22 @@
+.listen-history {
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+.listen-history summary {
+  cursor: pointer;
+  color: var(--pen-deep);
+  padding: 6px 0;
+}
+.listen-history a {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-top: 1px solid var(--ink-hairline);
+  color: var(--ink);
+}
+.listen-history time {
+  color: var(--ink-soft);
+  font-size: var(--type-note);
+}

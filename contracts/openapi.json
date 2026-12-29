@@ -207,6 +207,126 @@
         ],
         "type": "object"
       },
+      "ApiEnvelope_ListeningHome": {
+        "properties": {
+          "code": {
+            "description": "`\"OK\"`. Anything else is a refusal: the same envelope, with what the\nclient needs in `data` ([`RefusalDetail`]) when there is something.",
+            "type": "string"
+          },
+          "data": {
+            "properties": {
+              "records": {
+                "items": {
+                  "$ref": "#/components/schemas/ListeningRecord"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "records"
+            ],
+            "type": "object"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data",
+          "request_id"
+        ],
+        "type": "object"
+      },
+      "ApiEnvelope_ListeningSession": {
+        "properties": {
+          "code": {
+            "description": "`\"OK\"`. Anything else is a refusal: the same envelope, with what the\nclient needs in `data` ([`RefusalDetail`]) when there is something.",
+            "type": "string"
+          },
+          "data": {
+            "properties": {
+              "answered": {
+                "type": "boolean"
+              },
+              "answers": {
+                "items": {
+                  "$ref": "#/components/schemas/ListeningAnswer"
+                },
+                "type": "array"
+              },
+              "card": {
+                "$ref": "#/components/schemas/ListeningCard"
+              },
+              "done": {
+                "type": "boolean"
+              },
+              "heard": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "maximum": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "prompt": {
+                "$ref": "#/components/schemas/ListeningPrompt"
+              },
+              "review_of": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "revision": {
+                "format": "int32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "score": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "time": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "card",
+              "revision",
+              "prompt",
+              "heard",
+              "answered",
+              "done",
+              "answers",
+              "score",
+              "maximum",
+              "time"
+            ],
+            "type": "object"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "data",
+          "request_id"
+        ],
+        "type": "object"
+      },
       "ApiEnvelope_Nothing": {
         "properties": {
           "code": {
@@ -2967,6 +3087,431 @@
           "C1"
         ],
         "type": "string"
+      },
+      "ListeningAction": {
+        "enum": [
+          "heard",
+          "answer",
+          "next"
+        ],
+        "type": "string"
+      },
+      "ListeningAnswer": {
+        "properties": {
+          "choice": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "line": {
+            "$ref": "#/components/schemas/ListeningLine"
+          },
+          "points": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "replays": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "string"
+          },
+          "slow": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "request_id",
+          "choice",
+          "selected",
+          "expected",
+          "label",
+          "line",
+          "points",
+          "replays",
+          "slow"
+        ],
+        "type": "object"
+      },
+      "ListeningBrief": {
+        "properties": {
+          "level": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "level"
+        ],
+        "type": "object"
+      },
+      "ListeningCard": {
+        "properties": {
+          "level": {
+            "type": "string"
+          },
+          "scene": {
+            "$ref": "#/components/schemas/ListeningScene"
+          },
+          "total": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "scene",
+          "level",
+          "total"
+        ],
+        "type": "object"
+      },
+      "ListeningField": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningOption"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "options"
+        ],
+        "type": "object"
+      },
+      "ListeningHome": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningRecord"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "records"
+        ],
+        "type": "object"
+      },
+      "ListeningLine": {
+        "properties": {
+          "audio": {
+            "type": "string"
+          },
+          "correct": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "phrase": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "translation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "audio",
+          "line",
+          "translation",
+          "correct",
+          "phrase",
+          "meaning",
+          "tip"
+        ],
+        "type": "object"
+      },
+      "ListeningMove": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/ListeningAction"
+          },
+          "choice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replays": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "slow": {
+            "type": "boolean"
+          },
+          "step": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "step",
+          "revision",
+          "request_id",
+          "replays",
+          "slow"
+        ],
+        "type": "object"
+      },
+      "ListeningOption": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ListeningPrompt": {
+        "properties": {
+          "audio": {
+            "type": "string"
+          },
+          "field": {
+            "$ref": "#/components/schemas/ListeningField"
+          }
+        },
+        "required": [
+          "field",
+          "audio"
+        ],
+        "type": "object"
+      },
+      "ListeningRecord": {
+        "properties": {
+          "assisted": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "card": {
+            "$ref": "#/components/schemas/ListeningCard"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "first": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "maximum": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "mistakes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "review_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "done",
+          "time",
+          "score",
+          "maximum",
+          "first",
+          "assisted",
+          "mistakes"
+        ],
+        "type": "object"
+      },
+      "ListeningScene": {
+        "properties": {
+          "background": {
+            "type": "string"
+          },
+          "brief": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ListeningBrief"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "finish": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "receipt": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "role",
+          "speaker",
+          "goal",
+          "background",
+          "start",
+          "receipt",
+          "finish"
+        ],
+        "type": "object"
+      },
+      "ListeningSession": {
+        "properties": {
+          "answered": {
+            "type": "boolean"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningAnswer"
+            },
+            "type": "array"
+          },
+          "card": {
+            "$ref": "#/components/schemas/ListeningCard"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "heard": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "maximum": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "prompt": {
+            "$ref": "#/components/schemas/ListeningPrompt"
+          },
+          "review_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "score": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "card",
+          "revision",
+          "prompt",
+          "heard",
+          "answered",
+          "done",
+          "answers",
+          "score",
+          "maximum",
+          "time"
+        ],
+        "type": "object"
+      },
+      "ListeningStart": {
+        "properties": {
+          "review_of": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "review_of"
+        ],
+        "type": "object"
       },
       "Liveness": {
         "properties": {
@@ -6530,6 +7075,506 @@
           "vocab"
         ],
         "x-required-permission": "vocab:study:view"
+      }
+    },
+    "/api/v1/listening": {
+      "get": {
+        "description": "返回当前用户每局练习的进度和得分。",
+        "operationId": "listening_home",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_ListeningHome"
+                }
+              }
+            },
+            "description": "我的情景听力"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有登录，或者登录已经失效（`UNAUTHORIZED`）；续期时是 `REFRESH_TOKEN_INVALID`。"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "登录了，但权限不够（`FORBIDDEN`），或者还没改掉初始密码（`PASSWORD_CHANGE_REQUIRED`）。"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "处理超时了（`REQUEST_TIMEOUT`）。稍后重试。"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "服务内部出错了（`INTERNAL_ERROR`）。带上 `request_id` 来问。"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "我的听力记录",
+        "tags": [
+          "listening"
+        ],
+        "x-required-permission": "practice:listening:view"
+      }
+    },
+    "/api/v1/listening/generate": {
+      "post": {
+        "description": "根据我的角色随机生成六段单人语音，全部缓存后创建练习。",
+        "operationId": "listening_generate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListeningBrief"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_ListeningSession"
+                }
+              }
+            },
+            "description": "首项"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求读不懂，或者字段不对（`VALIDATION_ERROR`）：`data.field` 说是哪一个。"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有登录，或者登录已经失效（`UNAUTHORIZED`）；续期时是 `REFRESH_TOKEN_INVALID`。"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "登录了，但权限不够（`FORBIDDEN`），或者还没改掉初始密码（`PASSWORD_CHANGE_REQUIRED`）。"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "处理超时了（`REQUEST_TIMEOUT`）。稍后重试。"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体太大了（`PAYLOAD_TOO_LARGE`）。"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体得是 JSON（`UNSUPPORTED_MEDIA_TYPE`）。"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "服务内部出错了（`INTERNAL_ERROR`）。带上 `request_id` 来问。"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "随机生成一局听力",
+        "tags": [
+          "listening"
+        ],
+        "x-required-permission": "practice:listening:view"
+      }
+    },
+    "/api/v1/listening/sessions": {
+      "post": {
+        "description": "根据个人历史记录创建错项复习。",
+        "operationId": "listening_start",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListeningStart"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_ListeningSession"
+                }
+              }
+            },
+            "description": "首项"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求读不懂，或者字段不对（`VALIDATION_ERROR`）：`data.field` 说是哪一个。"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有登录，或者登录已经失效（`UNAUTHORIZED`）；续期时是 `REFRESH_TOKEN_INVALID`。"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "登录了，但权限不够（`FORBIDDEN`），或者还没改掉初始密码（`PASSWORD_CHANGE_REQUIRED`）。"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "处理超时了（`REQUEST_TIMEOUT`）。稍后重试。"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体太大了（`PAYLOAD_TOO_LARGE`）。"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体得是 JSON（`UNSUPPORTED_MEDIA_TYPE`）。"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "服务内部出错了（`INTERNAL_ERROR`）。带上 `request_id` 来问。"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "复习听力错项",
+        "tags": [
+          "listening"
+        ],
+        "x-required-permission": "practice:listening:view"
+      }
+    },
+    "/api/v1/listening/sessions/{id}": {
+      "get": {
+        "description": "只返回当前项目和本人已作答的明细。",
+        "operationId": "listening_one",
+        "parameters": [
+          {
+            "description": "练习编号",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_ListeningSession"
+                }
+              }
+            },
+            "description": "当前进度"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有登录，或者登录已经失效（`UNAUTHORIZED`）；续期时是 `REFRESH_TOKEN_INVALID`。"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "登录了，但权限不够（`FORBIDDEN`），或者还没改掉初始密码（`PASSWORD_CHANGE_REQUIRED`）。"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有这个东西，或者它不在你的数据范围里（`NOT_FOUND`）。"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "处理超时了（`REQUEST_TIMEOUT`）。稍后重试。"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "服务内部出错了（`INTERNAL_ERROR`）。带上 `request_id` 来问。"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "恢复个人听力进度",
+        "tags": [
+          "listening"
+        ],
+        "x-required-permission": "practice:listening:view"
+      },
+      "post": {
+        "description": "按步骤和会话版本串行处理，重复提交返回最新进度。",
+        "operationId": "listening_advance",
+        "parameters": [
+          {
+            "description": "练习编号",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListeningMove"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_ListeningSession"
+                }
+              }
+            },
+            "description": "提交后的进度，版本过期则返回最新进度"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求读不懂，或者字段不对（`VALIDATION_ERROR`）：`data.field` 说是哪一个。"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有登录，或者登录已经失效（`UNAUTHORIZED`）；续期时是 `REFRESH_TOKEN_INVALID`。"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "登录了，但权限不够（`FORBIDDEN`），或者还没改掉初始密码（`PASSWORD_CHANGE_REQUIRED`）。"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "没有这个东西，或者它不在你的数据范围里（`NOT_FOUND`）。"
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "处理超时了（`REQUEST_TIMEOUT`）。稍后重试。"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体太大了（`PAYLOAD_TOO_LARGE`）。"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "请求体得是 JSON（`UNSUPPORTED_MEDIA_TYPE`）。"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope_RefusalDetail"
+                }
+              }
+            },
+            "description": "服务内部出错了（`INTERNAL_ERROR`）。带上 `request_id` 来问。"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "确认听完、提交选择或进入下一项",
+        "tags": [
+          "listening"
+        ],
+        "x-required-permission": "practice:listening:view"
       }
     },
     "/api/v1/me/password": {
@@ -12242,6 +13287,10 @@
     {
       "description": "在线会话：谁登录着，把谁请下线。",
       "name": "online"
+    },
+    {
+      "description": "情景听力与复习",
+      "name": "listening"
     },
     {
       "description": "情景对话：开始一局、逐轮作答、提示、看答案、回顾。都是玩家自己的局。",

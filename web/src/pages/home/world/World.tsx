@@ -7,6 +7,7 @@ import type { createScene } from './scene';
 import './world.css';
 
 const english: Record<string, string> = {
+  'practice:listening:view': 'Listening',
   'practice:dialogue:view': 'Conversation',
   'vocab:study:view': 'Vocabulary',
   compiler: 'English Compiler',

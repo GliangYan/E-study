@@ -2,11 +2,11 @@
 
 # E-study
 
-**把今天背过的词，写进一句正确的英语，再用到一段合适的对话里。**
+**把今天背过的词写进句子，在真实场景里练习听懂和回应。**
 
-### [▶ 免费在线体验 · Vercel](https://e-study-demo.vercel.app/)　·　[GitHub Pages 备用入口](https://gliangyan.github.io/E-study/)
+### [▶ 免登录在线体验](https://gliangyan.github.io/E-study/)　·　[直接练听力](https://gliangyan.github.io/E-study/#/listening)　·　[Vercel 备用入口](https://e-study-demo.vercel.app/)
 
-[语法训练](#语法训练) · [情景对话](#情景对话) · [词汇与复习](#词汇与复习) · [工程难点](#工程难点) · [快速开始](#快速开始)
+[语法训练](#语法训练) · [情景对话](#情景对话) · [情景听力](#情景听力) · [词汇与复习](#词汇与复习) · [工程难点](#工程难点) · [快速开始](#快速开始)
 
 </div>
 
@@ -14,11 +14,11 @@
 
 **“取消预订”怎么说？** 你可能知道 `cancel`，写句子时却用了 `decided to cancelled`。改对词形之后，给餐厅打电话又得考虑语气。说 *Cancel my booking.* 还是 *Could I cancel my reservation for two tonight?*
 
-E-study 是一个可在本机运行的英语学习应用。**英语编译器**帮你定位句子中的问题，**情景对话**让你判断一句话是否符合场合。词典、错词本和间隔复习为两类练习提供词汇基础。
+E-study 是一款可自托管的开源英语学习应用。你可以用**英语编译器**诊断语法错误，在**情景对话**中选择合适的回应，或在**情景听力**中扮演服务员、酒店前台等角色，听懂对方的要求并用中文记录。词典、错词本和 FSRS 间隔复习帮你巩固练过的词。
 
-**免登录，打开就能练。** 在[英语编译器](https://e-study-demo.vercel.app/#/compiler)里直接提交第一句，试试定位错误，再把 `cancelled` 改成 `cancel`。也可以从[餐厅点餐](https://e-study-demo.vercel.app/#/practice)、[单词拼写](https://e-study-demo.vercel.app/#/vocab/study)或[猫咪复习](https://e-study-demo.vercel.app/#/vocab/review)开始。
+**免登录，打开就能练。** 在[英语编译器](https://e-study-demo.vercel.app/#/compiler)里直接提交第一句，试试定位错误，再把 `cancelled` 改成 `cancel`。也可以从[听顾客点单](https://gliangyan.github.io/E-study/#/listening)、[练习餐厅对话](https://gliangyan.github.io/E-study/#/practice)、[单词拼写](https://e-study-demo.vercel.app/#/vocab/study)或[猫咪复习](https://e-study-demo.vercel.app/#/vocab/review)开始。
 
-> 两个站点均提供 11 道预置练习、4 套对话和 14 个场景词。作答在浏览器内判定，进度保存在本机。截图使用演示数据。想自定义场景或使用模型判题，请按[快速开始](#快速开始)部署完整版。
+> GitHub Pages 体验版提供 11 道语法练习、4 套对话、随机组合的餐厅听力和 14 个场景词。浏览器在本机判题和保存记录。想指定角色生成全新听力，或使用模型判题，请按[快速开始](#快速开始)部署完整版并配置模型。
 
 ## 语法训练
 
@@ -126,6 +126,18 @@ flowchart TD
 
 [对话编排详解与接口时序](docs/dialogue-workflow.md) · [出题提示词](ai-service/app/dialogue/prompt.py) · [服务端计分](backend/src/practice/scoring.rs) · [回放界面](web/src/pages/practice/PracticeSummary.tsx)
 
+## 情景听力
+
+[试一局餐厅听力](https://gliangyan.github.io/E-study/#/listening)。听到 *Could I get a side salad instead of fries?* 时，试着在小票上选出顾客真正想要的配菜。选错了也会保留你的记录，结算时可以对照要求重听原音。
+
+![情景听力体验版，听顾客用英语点单，在中文面板选择并核对订单](docs/images/listening.jpg)
+
+在「情景听力」中选择服务员、酒店前台、出租车司机，或输入自己想扮演的角色。留空也能直接开始。系统自动安排场景和发声者，每局生成六段英文语音和中文选项。空格播放或暂停，数字键 1～3 选择。可以重听或切到 0.8 倍速，答后查看原文和关键词。
+
+每局单独计分，每项 10 分，满分 60 分。续练沿用原题。错项复习按实际题数单独计分，原成绩保留。免登录静态版从已有录音随机组合餐厅订单。
+
+[角色设置、录音准备与计分说明](docs/listening.md)
+
 ## 词汇与复习
 
 **分组记词。** 新词每 7 个一组，先跟写、再拼写，之后打乱顺序做整组听写和默写。敲错的词会在本轮结束后单独出现。你可以自建词典、设定每日目标，或从「今日已学」取词继续造句。
@@ -184,7 +196,7 @@ npm exec -- vite preview --mode pages --outDir dist-pages
 
 ### 部署到 Vercel
 
-在 Vercel 导入此仓库，项目根目录保留为仓库根目录，选择 Node.js 24。保留 [vercel.json](vercel.json) 中的构建设置。四套剧本位于 `contracts/ai/scripted/`，构建时需要和 `web/` 一起读取。体验版无需填写数据库地址、登录密钥或模型凭据。
+在 Vercel 导入此仓库，项目根目录保留为仓库根目录，选择 Node.js 24。保留 [vercel.json](vercel.json) 中的构建设置。构建时需要同时读取 `web/`、对话剧本 `contracts/ai/scripted/` 和听力配置 `contracts/listening.json`。体验版无需填写数据库地址、登录密钥或模型凭据。
 
 | 托管方式 | 从仓库根目录构建 | 发布目录 | 网站路径 |
 | --- | --- | --- | --- |
@@ -209,7 +221,8 @@ npx vercel deploy web/dist-vercel --project e-study-demo --prod
 | --- | --- |
 | 默认配置，无需模型密钥 | 词汇学习、猫咪复习、学习统计和内置演示对话。英语编译器在有合适词典例句时可尝试生成离线填空题。 |
 | 配置语言模型 | 生成自定义情景对话，扩展编译器出题、改写和判题。支持 OpenAI 兼容接口和本地 Ollama。 |
-| 配置百炼图片与语音服务 | 为对话生成场景插画和语音。第三方服务可能收费。 |
+| 配置语言模型和百炼语音服务 | 按角色随机生成情景听力，每局使用同一位发声者。第三方服务可能收费。 |
+| 配置百炼图片与语音服务 | 为情景对话生成场景插画和语音。 |
 
 - 将本地配置保存在 `.env`，参考[环境变量模板](.env.example)。使用百炼时可运行 `make ai-key`，配置后重启服务。
 - 使用外部模型时，场景描述、目标词、题目、作答或朗读文本可能发送给所选服务商。练习时请用虚构的姓名、订单号和联系方式。

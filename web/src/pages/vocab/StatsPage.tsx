@@ -16,6 +16,7 @@ import { LoadFailure } from '@/shared/ui/LoadFailure';
 import { type YearMonth, firstOf, lastOf } from './calendarDays';
 import { MonthCalendar } from './MonthCalendar';
 import { useStudyDictionary } from './useStudyDictionary';
+import { ListeningStats } from '../listening/Records';
 import './stats.css';
 
 /** A day in words: `12 月 8 日`. */
@@ -97,6 +98,7 @@ export default function StudyStats({ currentId }: { currentId: string | undefine
       <p className="stats-dialogue">
         对话：今天完成 {dialogue.completed_today} 局，累计 {dialogue.completed_total} 局。
       </p>
+      {permission.has('practice:listening:view') && <ListeningStats />}
       <div className="stats-columns">
         <section className="stats-panel stats-calendar" aria-labelledby={calendarId}>
           <Typography.Title level={2} id={calendarId}>

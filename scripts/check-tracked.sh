@@ -21,7 +21,7 @@ git rev-parse --show-toplevel >/dev/null 2>&1 || {
 
 # Directories that hold nothing but what the tools and the scripts write at
 # run time. Whatever is ignored inside them is meant to be ignored.
-RUNTIME='(^(\.runtime/|infra/local/\.runtime/|logs/|data/|web/node_modules/|tools/world/node_modules/|web/dist/|web/coverage/|backend/target/|ai-service/\.venv/|\.idea/|\.vscode/)|(^|/)(__pycache__|\.mypy_cache|\.pytest_cache|\.ruff_cache|\.vite|[^/]*\.egg-info)/)'
+RUNTIME='(^(\.runtime/|infra/local/\.runtime/|logs/|data/|web/node_modules/|tools/world/node_modules/|web/dist(-pages|-vercel)?/|web/coverage/|backend/target/|ai-service/\.venv/|\.idea/|\.vscode/)|(^|/)(__pycache__|\.mypy_cache|\.pytest_cache|\.ruff_cache|\.vite|[^/]*\.egg-info)/)'
 # A file counts as part of the project by what it is called.
 SOURCE='\.(rs|py|sh|sql|toml|ts|tsx|js|jsx|mjs|cjs|json|css|scss|html|svg|yml|yaml|md)$'
 

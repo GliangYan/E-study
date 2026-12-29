@@ -251,7 +251,10 @@ async fn seeded_roles_and_permissions_are_complete() {
             !is_top_level
                 || matches!(
                     code.as_str(),
-                    "system:manage:view" | seed::PRACTICE_DIALOGUE | seed::VOCAB_STUDY_VIEW
+                    "system:manage:view"
+                        | seed::PRACTICE_DIALOGUE
+                        | seed::PRACTICE_LISTENING
+                        | seed::VOCAB_STUDY_VIEW
                 ),
             "{code}"
         );

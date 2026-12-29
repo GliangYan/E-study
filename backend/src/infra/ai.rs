@@ -71,6 +71,7 @@ pub struct AiClient {
     compiler: Url,
     graph: Url,
     dialogue: Url,
+    listening: Url,
     illustration: Url,
     speech: Url,
     word: Url,
@@ -105,6 +106,7 @@ impl AiClient {
             graph: address("compiler/graph")?,
             compiler: address("compiler")?,
             dialogue: address("dialogue")?,
+            listening: address("listening")?,
             illustration: address("illustration")?,
             speech: address("speech")?,
             word: address("word")?,
@@ -168,6 +170,20 @@ impl AiClient {
             self.dialogue_timeout,
             "compiler",
             "a compiler result",
+        )
+        .await
+    }
+
+    pub(crate) async fn listening(
+        &self,
+        request: &serde_json::Value,
+    ) -> AiResult<crate::listening::generate::Task> {
+        self.answered(
+            &self.listening,
+            request,
+            self.dialogue_timeout,
+            "listening",
+            "a listening task",
         )
         .await
     }

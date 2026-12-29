@@ -47,6 +47,7 @@ fn api(state: &Arc<AppState>) -> Routes {
         .merge(online::handler::routes(state.clone()))
         .merge(audit::handler::routes(state.clone()))
         .merge(practice::handler::routes(state.clone()))
+        .merge(crate::listening::handler::routes(state.clone()))
         .merge(vocab::handler::routes(state.clone()))
         .under(API_PREFIX)
 }
@@ -54,6 +55,7 @@ fn api(state: &Arc<AppState>) -> Routes {
 /// What is under [`API_PREFIX`] and waits for a model: starting a session.
 fn patient(state: &Arc<AppState>) -> Routes {
     practice::handler::patient_routes(state.clone())
+        .merge(crate::listening::handler::patient_routes(state.clone()))
         .merge(crate::compiler::routes(state.clone()))
         .under(API_PREFIX)
 }

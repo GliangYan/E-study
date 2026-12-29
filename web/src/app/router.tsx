@@ -183,6 +183,17 @@ export function createAppRouter() {
                   ],
                 },
                 {
+                  path: 'listening/:id?',
+                  element: (
+                    <RequirePermission code="practice:listening:view">
+                      <Outlet />
+                    </RequirePermission>
+                  ),
+                  children: [
+                    { index: true, lazy: () => import('@/pages/listening/ListeningPage') },
+                  ],
+                },
+                {
                   path: 'practice/:id?',
                   element: (
                     <RequirePermission code="practice:dialogue:view">

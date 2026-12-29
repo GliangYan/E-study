@@ -95,6 +95,7 @@ export function HomePage() {
 }
 
 function TodaysTask({ overview }: { overview: UseQueryResult<VocabOverview> }) {
+  const navigate = useNavigate();
   if (overview.isPending) return <output className="home-waiting">正在加载今日任务…</output>;
   if (overview.isError) {
     return (
@@ -108,6 +109,15 @@ function TodaysTask({ overview }: { overview: UseQueryResult<VocabOverview> }) {
     <div className="home-grid">
       <WordsBlock overview={overview.data} />
       <DialogueBlock dialogue={overview.data.dialogue} />
+      <Can code="practice:listening:view">
+        <section className="home-block home-block--side" aria-label="情景听力">
+          <Typography.Title level={2}>情景听力</Typography.Title>
+          <p className="home-said">听英文，按要求用中文完成任务。</p>
+          <Actions>
+            <Button onClick={() => void navigate('/listening')}>去听力练习</Button>
+          </Actions>
+        </section>
+      </Can>
     </div>
   );
 }

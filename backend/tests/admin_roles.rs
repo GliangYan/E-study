@@ -517,10 +517,10 @@ async fn permission_tree_is_well_formed() {
 
     assert_eq!(status, StatusCode::OK, "{}", body);
     let tree = &body["data"];
-    // Three menus at the top: the dialogue practice on its own, the folder of
+    // Four menus at the top: dialogue, listening, the folder of
     // the vocabulary study, and the folder holding every page of the system
     // module.
-    assert_eq!(tree.as_array().unwrap().len(), 3, "{tree}");
+    assert_eq!(tree.as_array().unwrap().len(), 4, "{tree}");
     let dialogue = node(tree, DIALOGUE).unwrap();
     assert_eq!(dialogue["kind"], "menu");
     assert_eq!(dialogue["path"], "/practice");

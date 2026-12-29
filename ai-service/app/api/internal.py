@@ -29,6 +29,7 @@ from app.core.provider import (
 )
 from app.core.security import InternalAuth, get_settings
 from app.dialogue.generate import BadDialogue, generate_dialogue, writer_for
+from app.dialogue.listening import Brief, write_task, writer_for_listening
 from app.dialogue.schema import DialogueRequest, IllustrationRequest, SpeechRequest
 from app.media.generate import illustrate, speak
 from app.words.generate import BadWord, generate_word, writer_for_word
@@ -159,3 +160,18 @@ async def english_compiler(
 async def compiler_step(_: InternalAuth, request: Request, body: Turn) -> JSONResponse:
     workflow: Workflow = request.app.state.compiler_graph
     return envelope(request_id_of(request), await workflow.step(body))
+
+
+@router.post("/listening")
+async def listening(
+    _: InternalAuth,
+    request: Request,
+    body: Brief,
+    settings: Annotated[Settings, Depends(get_settings)],
+    http: HttpClient,
+) -> JSONResponse:
+    try:
+        task = await write_task(body, writer_for_listening(settings, http))
+    except ProviderFailure as error:
+        raise refusal_of(error, "listening") from error
+    return envelope(request_id_of(request), task.model_dump(mode="json"))

@@ -43,8 +43,8 @@ pub const SYSTEM_PERMISSIONS: &[&str] = &[
 /// endpoint asks for. Every learner is given it by the migration.
 pub const PRACTICE_DIALOGUE: &str = "practice:dialogue:view";
 
-/// Every permission the dialogue practice defines.
-pub const PRACTICE_PERMISSIONS: &[&str] = &[PRACTICE_DIALOGUE];
+pub const PRACTICE_LISTENING: &str = "practice:listening:view";
+pub const PRACTICE_PERMISSIONS: &[&str] = &[PRACTICE_DIALOGUE, PRACTICE_LISTENING];
 
 /// The folder of the vocabulary study, and the permission its study page, the
 /// results it sends and the home page's overview ask for. Like every code it

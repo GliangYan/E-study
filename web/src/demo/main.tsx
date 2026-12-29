@@ -27,6 +27,8 @@ http.raw.defaults.adapter = async (config) => {
   try {
     let data: unknown;
     if (path.startsWith('/compiler/')) data = compiler(path, body);
+    else if (path.startsWith('/listening'))
+      data = await (await import('./listening')).listening(path, body);
     else if (path.startsWith('/practice/')) data = dialogue(path, body);
     else if (path.startsWith('/vocab/')) data = vocab(path, review, body);
     else throw Error('该操作需要自托管版本。');
@@ -64,6 +66,12 @@ const entries = [
     name: '情景对话',
     path: '/practice',
     description: '选一段四轮剧本，听台词、选回应，逐句复盘。',
+  },
+  {
+    code: 'practice:listening:view',
+    name: '情景听力',
+    path: '/listening',
+    description: '扮演服务员，听英语录音，完成随机组合的订单。',
   },
   {
     code: 'vocab:study:view',
@@ -186,6 +194,7 @@ const router = createHashRouter([
           Component: (await import('@/pages/compiler/CompilerPage')).CompilerPage,
         }),
       },
+      { path: 'listening/:id?', lazy: () => import('@/pages/listening/ListeningPage') },
       {
         path: 'practice/:id?',
         lazy: async () => ({
