@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";function t(){if(typeof crypto.randomUUID==`function`)return crypto.randomUUID();let e=crypto.getRandomValues(new Uint8Array(16));return Array.from(e,(e,t)=>(t===6?e&15|64:t===8?e&63|128:e).toString(16).padStart(2,`0`)+([3,5,7,9].includes(t)?`-`:``)).join(``)}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

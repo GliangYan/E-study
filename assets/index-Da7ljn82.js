@@ -1,0 +1,1 @@
+import{t as e}from"./web-BEAWk1X-.js";e();

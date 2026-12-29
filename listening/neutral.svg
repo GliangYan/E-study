@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="sky" cx="60%" cy="30%" r="78%">
+      <stop stop-color="#284769"/><stop offset="1" stop-color="#080f1d"/>
+    </radialGradient>
+    <path id="wave" d="M-40 412 Q350 420 600 293 T1000 337 T1640 322"/>
+    <g id="chord"><use href="#wave"/><use href="#wave" y="10"/><use href="#wave" y="20"/><use href="#wave" y="30"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="none" stroke="#d4b18a" opacity=".27">
+    <use href="#chord"/><use href="#chord" y="40"/><use href="#chord" y="80"/>
+    <use href="#chord" transform="translate(1600 720) rotate(180)"/>
+  </g>
+</svg>
